@@ -1,0 +1,226 @@
+<!--title: Node & Express | Sujay R Dhang-->
+<style>
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative}
+.node{position:relative;padding:18px 16px;border-radius:18px;border:1px solid var(--edge);background:rgba(255,255,255,.03);transition:border-color .4s,background .4s,box-shadow .4s,transform .5s var(--spring)}
+.node small{font:11.5px var(--mono);letter-spacing:.08em;color:var(--faint)}
+.node b{display:block;margin:8px 0 4px;font-size:16px;font-weight:500;letter-spacing:-.02em}
+.node p{font-size:13px;color:var(--muted)}
+.node.on{border-color:rgba(163,230,53,.6);background:rgba(163,230,53,.08);box-shadow:0 0 34px -10px rgba(163,230,53,.6);transform:translateY(-4px)}
+.node.stop{border-color:rgba(255,107,154,.6);background:rgba(255,107,154,.08);box-shadow:0 0 34px -10px rgba(255,107,154,.6)}
+.node:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:12px;height:2px;background:var(--edge-2)}
+.pipe-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:20px}
+.pipe-ctrl select{height:42px;padding:0 12px;border-radius:12px;border:1px solid var(--edge);background:rgba(0,0,0,.3);color:var(--text);font:13.5px var(--mono)}
+.status{margin-top:18px;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.3);border:1px solid var(--edge);font:13px/1.6 var(--mono);color:var(--text-2);min-height:52px}
+.routes{display:grid;gap:6px;max-height:440px;overflow:auto;padding-right:6px;margin-top:16px}
+.routes::-webkit-scrollbar{width:8px}.routes::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:8px}
+.rt{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.025);border:1px solid transparent;transition:background .25s,border-color .25s}
+.rt:hover{background:rgba(255,255,255,.06);border-color:var(--edge)}
+.rt code{font:13px var(--mono);color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rt .who{font-size:12px;color:var(--muted);text-align:right}
+.count{font:12px var(--mono);color:var(--faint)}
+@media (max-width:980px){.pipe{grid-template-columns:1fr 1fr}.node:not(:last-child)::after{display:none}}
+@media (max-width:560px){.pipe{grid-template-columns:1fr}.rt{grid-template-columns:62px minmax(0,1fr)}.rt .who{grid-column:2;text-align:left}}
+</style>
+
+<bg a="#a3e635" b="#2dd4bf"/>
+
+<main class="page">
+  <div class="wrap">
+
+    <section class="ch-hero" aria-labelledby="t">
+      <div class="glass strong ch-hero-main" data-reveal>
+        <div class="ch-tag"><span class="pill"><i></i>Chapter 05</span><span class="pill mono">Node.js · Express 4</span></div>
+        <h1 class="h1 split" id="t">The server that <span class="serif grad">decides</span>.</h1>
+        <p class="lead">Node.js let me run JavaScript on the server, and Express turned it into a web API. My server checks who is logged in, decides what each role may do, validates every input, talks to MySQL and answers in JSON. The browser only ever sees what it is allowed to.</p>
+      </div>
+      <div class="glass" data-reveal style="--d:.12s">
+        <div class="ch-big" aria-hidden="true">API</div>
+        <dl class="ch-facts" style="margin-top:18px">
+          <div><dt>Endpoints</dt><dd>42 REST routes</dd></div>
+          <div><dt>Dependencies</dt><dd>express, mysql2, body-parser</dd></div>
+          <div><dt>Start</dt><dd class="mono">npm start</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="t2">
+      <div class="sec-head">
+        <div><span class="kicker"><b>01</b>&nbsp;What I learned</span><h2 class="h2 split" id="t2">How a request becomes a <span class="serif grad">response</span>.</h2></div>
+        <p class="lead" data-reveal>The server-side ideas behind the project, in the order a request meets them.</p>
+      </div>
+      <div class="grid learn" data-stagger=".07">
+        <div class="glass tilt" style="--c:#a3e635"><span class="k">RUNTIME</span><h3>Node.js &amp; npm</h3><p>Modules with <code>require</code>, packages from npm, and scripts like <code>npm start</code> and <code>npm run setup</code>.</p></div>
+        <div class="glass tilt" style="--c:#2dd4bf"><span class="k">ROUTING</span><h3>REST routes</h3><p>GET reads, POST creates, PUT and PATCH update, DELETE removes. URLs name resources: <code>/api/bills/:id</code>.</p></div>
+        <div class="glass tilt" style="--c:#60a5fa"><span class="k">MIDDLEWARE</span><h3>The request pipeline</h3><p>Body parsing, static files and a <code>getUser</code> step run before every route and attach the logged-in user.</p></div>
+        <div class="glass tilt" style="--c:#ff7a2f"><span class="k">AUTH</span><h3>Sessions &amp; cookies</h3><p>Login creates a random token stored in a <code>sessions</code> table and an HTTP cookie, with an expiry time.</p></div>
+        <div class="glass tilt" style="--c:#8b7bff"><span class="k">ACCESS CONTROL</span><h3>Role checks</h3><p>An <code>allow()</code> helper answers 401 if nobody is logged in and 403 if the role is not permitted.</p></div>
+        <div class="glass tilt" style="--c:#ff6b9a"><span class="k">ERRORS</span><h3>Status codes</h3><p>400 for bad input, 401, 403, 500, and a friendly message when port 3000 is already in use.</p></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="t3">
+      <div class="sec-head">
+        <div><span class="kicker"><b>02</b>&nbsp;Interactive</span><h2 class="h2 split" id="t3">Follow a request through the <span class="serif grad">server</span>.</h2></div>
+        <p class="lead" data-reveal>Pick who is asking and what they ask for, then send it. Permissions are the real rules from my project.</p>
+      </div>
+      <div class="glass demo" data-reveal>
+        <div class="pipe-ctrl">
+          <select id="who" aria-label="Who sends the request">
+            <option value="admin">Admin</option><option value="warden">Warden</option><option value="accountant" selected>Accountant</option><option value="student">Student</option><option value="guest">Not logged in</option>
+          </select>
+          <select id="what" aria-label="Request">
+            <option value="POST /api/payments|admin,accountant">POST /api/payments</option>
+            <option value="POST /api/bills/generate|admin,warden">POST /api/bills/generate</option>
+            <option value="GET /api/dues|admin,warden,accountant">GET /api/dues</option>
+            <option value="PUT /api/rates/:key|admin">PUT /api/rates/:key</option>
+            <option value="GET /api/bills|any">GET /api/bills</option>
+          </select>
+          <button class="btn" type="button" id="send" style="height:42px">Send request <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <div class="pipe" id="pipe">
+          <div class="node"><small>01 · BROWSER</small><b>fetch()</b><p>Sends JSON with the session cookie</p></div>
+          <div class="node"><small>02 · EXPRESS</small><b>body-parser</b><p>Reads the JSON body</p></div>
+          <div class="node"><small>03 · MIDDLEWARE</small><b>getUser</b><p>Cookie → session → user</p></div>
+          <div class="node"><small>04 · ROUTE</small><b>allow(roles)</b><p>401 / 403 or continue</p></div>
+          <div class="node"><small>05 · DATABASE</small><b>MySQL</b><p>Query, then reply in JSON</p></div>
+        </div>
+        <div class="status" id="status" aria-live="polite">Choose a role and a request, then press Send.</div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="t4">
+      <div class="sec-head">
+        <div><span class="kicker"><b>03</b>&nbsp;The API</span><h2 class="h2 split" id="t4">All 42 routes, and who may <span class="serif grad">call</span> them.</h2></div>
+        <p class="lead" data-reveal>Filter by method or search. "Any user" routes still filter results, so a student only sees their own bills.</p>
+      </div>
+      <div class="glass demo" data-reveal>
+        <div class="pipe-ctrl" style="margin:0">
+          <div class="tabs" role="tablist" id="mtabs">
+            <button type="button" role="tab" aria-selected="true" data-m="">All</button><button type="button" role="tab" aria-selected="false" data-m="GET">GET</button><button type="button" role="tab" aria-selected="false" data-m="POST">POST</button><button type="button" role="tab" aria-selected="false" data-m="PUT">PUT</button><button type="button" role="tab" aria-selected="false" data-m="PATCH">PATCH</button><button type="button" role="tab" aria-selected="false" data-m="DELETE">DELETE</button>
+          </div>
+          <input class="inp" id="q" type="search" placeholder="Search /api/..." aria-label="Search routes" style="max-width:240px;height:42px">
+          <span class="count" id="count"></span>
+        </div>
+        <div class="routes" id="routes"></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="t5">
+      <div class="sec-head">
+        <div><span class="kicker"><b>04</b>&nbsp;From the project</span><h2 class="h2 split" id="t5">Real server code, straight from <span class="serif grad">app.js</span>.</h2></div>
+        <p class="lead" data-reveal>The middleware that identifies the user, and the helper that guards every protected route.</p>
+      </div>
+      <div class="grid g2">
+<win file="app.js · middleware" lang="js">
+function getUser(req, res, next) {
+    var token = (req.headers.cookie || '').split(';')
+        .map(function(x) { return x.trim(); })
+        .filter(function(x) { return x.indexOf('sid=') == 0; })[0];
+    if(!token) { req.user = null; return next(); }
+    token = token.substring(4);
+    con.query("SELECT users.* FROM users JOIN sessions ON users.user_id=sessions.user_id " +
+        "WHERE sessions.token=" + con.escape(token) +
+        " AND sessions.expires_at &gt; NOW() AND users.status='Active'",
+        function(err, rows) {
+            if(err) return res.status(500).json({error:err.message});
+            req.user = rows[0] || null;
+            next();
+        });
+}
+app.use(getUser);
+</win>
+<win file="app.js · access control" lang="js">
+function needLogin(req, res) {
+    if(!req.user) { res.status(401).json({error:'Please log in'}); return false; }
+    return true;
+}
+function allow(req, res, roles) {
+    if(!needLogin(req, res)) return false;
+    if(roles.indexOf(req.user.role_key) &lt; 0) {
+        res.status(403).json({error:'You do not have permission for this action'});
+        return false;
+    }
+    return true;
+}
+
+app.post('/api/bills/generate', function(req, res) {
+    if(!allow(req, res, ['admin','warden'])) return;
+    var month = req.body.month;
+    if(!validMonth(month)) return bad(res, 'Choose a valid month');
+    q(res, billSql(month), function(r) {
+        res.json({message: r.affectedRows + ' draft bills generated for ' + month,
+                  created: r.affectedRows});
+    });
+});
+</win>
+      </div>
+    </section>
+
+    <next page="mysql" title="Store it in <span class='serif grad'>MySQL</span>"/>
+  </div>
+</main>
+<script>
+(function () {
+  /* Pipeline demo */
+  var nodes = document.querySelectorAll('#pipe .node');
+  var status = document.getElementById('status');
+  var timers = [];
+  var STEP = 520;
+  function reset() { timers.forEach(clearTimeout); timers = []; nodes.forEach(function (n) { n.classList.remove('on', 'stop'); }); }
+  document.getElementById('send').addEventListener('click', function () {
+    reset();
+    var who = document.getElementById('who').value;
+    var parts = document.getElementById('what').value.split('|');
+    var route = parts[0], roles = parts[1];
+    var verdict;
+    if (who === 'guest') verdict = { at: 3, code: '401', msg: '{ "error": "Please log in" }' };
+    else if (roles !== 'any' && roles.split(',').indexOf(who) < 0) verdict = { at: 3, code: '403', msg: '{ "error": "You do not have permission for this action" }' };
+    else verdict = { at: 5, code: '200', msg: who === 'student' && route === 'GET /api/bills' ? '{ "bills": [ ...only this student\'s finalised bills ] }' : '{ "message": "OK", ... }' };
+    status.textContent = '→ ' + route + '  as ' + who;
+    for (var i = 0; i < verdict.at; i++) (function (n) {
+      timers.push(setTimeout(function () { nodes[n].classList.add('on'); }, n * STEP));
+    })(i);
+    timers.push(setTimeout(function () {
+      if (verdict.code !== '200') nodes[verdict.at].classList.add('stop');
+      status.textContent = '← HTTP ' + verdict.code + '  ' + verdict.msg;
+    }, verdict.at * STEP));
+  });
+
+  /* Route explorer: every route in app.js with the roles allowed to call it */
+  var A = 'Admin', W = 'Warden', C = 'Accountant', ANY = 'Any user', PUB = 'Public';
+  var R = [
+    ['POST','/api/auth/login',PUB],['POST','/api/auth/logout',PUB],['GET','/api/auth/me',ANY],['POST','/api/auth/register',PUB],['GET','/api/dashboard',ANY],
+    ['GET','/api/blocks',[A,W,C]],['POST','/api/blocks',[A]],['GET','/api/rooms',[A,W,C]],['POST','/api/rooms',[A]],['PUT','/api/rooms/:id',[A]],['DELETE','/api/rooms/:id',[A]],
+    ['GET','/api/students',[A,W,C]],['POST','/api/students',[A,W]],['PUT','/api/students/:id',[A,W]],['DELETE','/api/students/:id',[A,W]],
+    ['GET','/api/rates',[A,W,C]],['PUT','/api/rates/:key',[A]],['GET','/api/attendance',[A,W]],['POST','/api/attendance',[A,W]],['GET','/api/attendance/summary',[A,W]],
+    ['GET','/api/charges',[A,W]],['POST','/api/charges',[A,W]],['GET','/api/fines',[A,W]],['POST','/api/fines',[A,W]],['DELETE','/api/fines/:id',[A,W]],
+    ['POST','/api/bills/generate',[A,W]],['GET','/api/bills',ANY],['GET','/api/bills/:id',ANY],['PUT','/api/bills/:id',[A,W]],['PATCH','/api/bills/:id/finalize',[A,W]],['POST','/api/bills/finalize-month',[A,W]],['DELETE','/api/bills/:id',[A,W]],
+    ['GET','/api/payments',ANY],['POST','/api/payments',[A,C]],['GET','/api/payments/:id',ANY],['GET','/api/dues',[A,W,C]],
+    ['GET','/api/reports/collection',[A,W,C]],['GET','/api/reports/defaulters',[A,W,C]],['GET','/api/reports/archive',[A,W,C]],
+    ['GET','/api/users',[A]],['POST','/api/users',[A]],['PATCH','/api/users/:id/status',[A]]
+  ];
+  var list = document.getElementById('routes'), q = document.getElementById('q'), count = document.getElementById('count');
+  var method = '';
+  function draw() {
+    var term = q.value.trim().toLowerCase();
+    var shown = R.filter(function (r) { return (!method || r[0] === method) && r[1].toLowerCase().indexOf(term) >= 0; });
+    list.textContent = '';
+    shown.forEach(function (r) {
+      var row = document.createElement('div'); row.className = 'rt';
+      var b = document.createElement('span'); b.className = 'badge b-' + r[0].toLowerCase(); b.textContent = r[0];
+      var c = document.createElement('code'); c.textContent = r[1];
+      var w = document.createElement('span'); w.className = 'who'; w.textContent = Array.isArray(r[2]) ? r[2].join(' · ') : r[2];
+      row.appendChild(b); row.appendChild(c); row.appendChild(w); list.appendChild(row);
+    });
+    count.textContent = shown.length + ' of ' + R.length + ' routes';
+  }
+  document.getElementById('mtabs').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-m]'); if (!t) return;
+    method = t.getAttribute('data-m');
+    this.querySelectorAll('[data-m]').forEach(function (b) { b.setAttribute('aria-selected', String(b === t)); });
+    draw();
+  });
+  q.addEventListener('input', draw);
+  draw();
+})();
+</script>

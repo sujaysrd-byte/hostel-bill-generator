@@ -1,0 +1,79 @@
+HOSTEL BILL GENERATOR - CLASSROOM STYLE MYSQL PROJECT
+
+DATABASE NAME: hostelbill
+DATABASE DRIVER: mysql2 (connection settings in db.js; see README.md for full instructions)
+
+IMPORTANT: SQL statements are written inside JavaScript files only. There are no .sql files.
+
+FILES
+1. createdatabase.js - creates the hostelbill database
+2. createtables.js - creates all MySQL tables (users, sessions, blocks, rooms, students, rates, mess_attendance, room_charges, fines, bills, bill_changes, payments)
+3. insertdata.js - inserts demo users, blocks, rooms, rates, 8 students, and September to November 2026 mess attendance and room charges, plus finalised September and October bills with sample payments
+4. app.js - main Express application; all app.get/app.post/app.put/app.patch/app.delete routes are in this file
+5. public/ - website pages (index, login, register, app dashboard, bill/receipt), CSS and browser JavaScript
+
+RUN
+1. Start WAMP and make sure MySQL is running.
+2. Open PowerShell in this project folder.
+3. Run:
+   npm install
+   node createdatabase.js
+   node createtables.js
+   node insertdata.js
+   node app.js
+4. Open http://localhost:3000
+
+DEMO LOGINS (password for all: Password@123)
+Admin:       admin@hostel.test
+Warden:      warden@hostel.test
+Accountant:  accounts@hostel.test
+Student:     student1@hostel.test  (up to student8@hostel.test)
+
+Passwords are stored as salted PBKDF2 hashes, not plain text.
+
+WHO CAN DO WHAT
+Admin        - everything: rooms and blocks, billing rates, user accounts, plus all warden and accountant work
+Warden       - students, mess attendance, room charges, fines, generate / correct / finalise bills, dues, reports
+Accountant   - payments and receipts, bills, dues, reports
+Student      - own finalised bills, own payments and receipts (registers with the USN the warden entered)
+
+MONTHLY ROUTINE
+1. Warden marks mess attendance (Mess attendance page).
+2. Warden enters electricity, water and other charges for each room (Room charges page).
+3. Warden adds any fines for the month (Fines page).
+4. Warden opens Bills, chooses the month and presses Generate bills. A draft bill is created for every active student.
+   Bill = room rent + (days present x mess rate) + electricity, water and other share + maintenance fee + fines.
+   Room charges are split equally among the active students in the room.
+5. Warden previews a bill, corrects it if needed (every change is saved in the change log), then finalises it.
+6. Accountant records full or partial payments. A receipt number is created for each payment.
+7. Pending dues and overdue bills appear on the Pending dues page. Overdue means the due date has passed.
+   The due date is the end of the billed month plus the "due days" rate (10 days by default).
+
+DEMO DATA
+November 2026 has attendance and room charges but NO bills yet, so you can press Generate bills for 2026-11 live.
+September and October 2026 bills are already finalised. Some are paid, some are partly paid and some are unpaid,
+so the Pending dues, Overdue flags and Defaulters report have rows to show.
+
+PDF AND EXCEL
+- Open any bill and press "Print / Save as PDF". In the browser print window choose "Save as PDF".
+- Reports have an "Export Excel (CSV)" button. The CSV file opens directly in Excel.
+
+REQUIREMENTS COVERED (from the Review 1 slides)
+FR-01, FR-02  login, logout, student registration, role-based menus     (app.js: /api/auth/*, /api/users)
+FR-03         student records with room allotment, capacity check       (app.js: /api/students)
+FR-04         blocks, rooms, room types, capacity, rent                 (app.js: /api/blocks, /api/rooms)
+FR-05         admin rates: mess rate, maintenance, due days, fine rules (app.js: /api/rates)
+FR-06         daily mess attendance                                     (app.js: /api/attendance)
+FR-07         monthly electricity, water and other charges per room     (app.js: /api/charges)
+FR-08         automatic monthly bill calculation                        (app.js: POST /api/bills/generate)
+FR-09         preview, correct and finalise with change log             (app.js: PUT /api/bills/:id, bill_changes table)
+FR-10         itemised bill and PDF                                     (public/bill.html, bill.js)
+FR-11         student views bills and payment history                   (public/app.html, student menu)
+FR-12         full or partial payments and receipts                     (app.js: /api/payments)
+FR-13         pending dues and overdue flags                            (app.js: /api/dues)
+FR-14         collection and defaulter reports with Excel export        (app.js: /api/reports/*)
+
+If your database already has incompatible old table definitions, back up any important data before dropping/recreating the hostelbill database.
+Running insertdata.js a second time is safe: it checks whether the September 2026 bills already exist before inserting the sample history.
+
+npx serve -l 3000 public

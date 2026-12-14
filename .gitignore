@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Secrets: real database credentials live only in .env (see .env.example)
+.env
+.env.*
+!.env.example
+
+# Local tooling
+.claude/
+.vercel/
+
+# Generated test output
+tests/selenium/screenshots/
+tests/selenium/report/
+
+# Raw design references (the site uses the optimised copies in public/images)
+images/
+sample.mp4
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

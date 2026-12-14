@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hostel Bill Generator</title>
+  <link rel="stylesheet" href="/css/landing.css">
+  <link rel="stylesheet" href="/css/hearth.css?v=5">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="hx-navwrap" id="navWrap">
+    <nav class="hx-frame hx-nav" aria-label="Primary">
+      <a class="hx-brand" href="/" aria-label="Hostel Bill Generator home">
+        <svg class="hx-mark" viewBox="-25 -25 50 50" aria-hidden="true">
+          <defs><linearGradient id="hx-mark-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9A5C"/><stop offset="1" stop-color="#FF7A2F"/></linearGradient></defs>
+          <path d="M0 -21.5L21 -4.6Q23 -3 21.6 -1.2Q20.8 0 19 0H18V16Q18 21 13 21H-13Q-18 21 -18 16V0H-19Q-20.8 0 -21.6 -1.2Q-23 -3 -21 -4.6Z" fill="url(#hx-mark-g)"/>
+          <path d="M-5 21V9.5Q-5 5 0 5Q5 5 5 9.5V21Z" fill="#FFF4EC"/>
+        </svg>
+        <span>hostelbill</span>
+      </a>
+      <ul class="hx-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#workflow">How it works</a></li>
+        <li><a href="#why">Why us</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#roles">Roles</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div class="hx-actions">
+        <a class="hx-textlink" href="/register.html">Student sign-up</a>
+        <a class="hx-btn hx-btn--ink hx-flip" href="/login.html">
+          <span class="hx-flip-box"><span class="hx-flip-face">Log in <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span class="hx-flip-face hx-flip-back" aria-hidden="true">Log in <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></span>
+        </a>
+        <button class="hx-burger" id="hxBurger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="hxMenu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div class="hx-frame hx-menu" id="hxMenu" hidden>
+      <a href="#features">Features</a><a href="#workflow">How it works</a><a href="#why">Why us</a><a href="#gallery">Gallery</a><a href="#roles">Roles</a><a href="#faq">FAQ</a><a href="/register.html">Student sign-up</a>
+    </div>
+  </div>
+
+  <!-- HERO: the billing core -->
+  <section class="hx-hero" id="hxHero" aria-labelledby="hxTitle">
+    <div class="hx-floor" id="hxFloor" data-spot="off" aria-hidden="true">
+      <svg class="hx-grid" width="100%" height="100%"><defs><pattern id="hx-cell" width="84" height="48" patternUnits="userSpaceOnUse"><path d="M0 24L42 0L84 24M0 24L42 48L84 24" fill="none" stroke="#D3CFC6" stroke-width=".8"/></pattern></defs><rect width="100%" height="100%" fill="url(#hx-cell)"/></svg>
+      <div class="hx-spot" id="hxSpot"><div class="hx-lit" id="hxLit">
+        <svg width="100%" height="100%"><defs><pattern id="hx-cell-lit" width="84" height="48" patternUnits="userSpaceOnUse"><path d="M0 24L42 0L84 24M0 24L42 48L84 24" fill="none" stroke="#FF7A2F" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#hx-cell-lit)"/></svg>
+      </div></div>
+    </div>
+
+    <div class="hx-frame hx-hero-grid">
+      <div class="hx-copy">
+        <p class="hx-eyebrow hx-rise" style="animation-delay:.1s"><span class="hx-dot" aria-hidden="true"></span>Hostel billing, beautifully handled</p>
+        <h1 class="hx-h1 hx-rise" id="hxTitle" style="animation-delay:.18s">
+          <span>Bill every room,</span><span>every resident,</span><span>every month with <em>ease.</em></span>
+        </h1>
+        <p class="hx-lead hx-rise" style="animation-delay:.3s">Room rent, mess days, electricity, water and fines roll into one itemised bill per student, then get paid, receipted and reported from a single calm dashboard.</p>
+        <div class="hx-ctas hx-rise" style="animation-delay:.4s">
+          <a class="hx-btn hx-btn--accent hx-btn--lg hx-flip" href="/login.html">
+            <span class="hx-flip-box"><span class="hx-flip-face">Open the system <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span class="hx-flip-face hx-flip-back" aria-hidden="true">Open the system <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></span>
+          </a>
+          <a class="hx-btn hx-btn--ghost hx-btn--lg hx-flip" href="#workflow">
+            <span class="hx-flip-box"><span class="hx-flip-face"><span class="hx-play" aria-hidden="true"></span>See how it works</span><span class="hx-flip-face hx-flip-back" aria-hidden="true"><span class="hx-play"></span>See how it works</span></span>
+          </a>
+        </div>
+        <dl class="hx-metrics hx-rise" style="animation-delay:.58s">
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span><dd>4 portals</dd><dt>Admin to student</dt></span></div>
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span><dd>100%</dd><dt>Itemised bills</dt></span></div>
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg><span><dd>1-click</dd><dt>PDF receipts</dt></span></div>
+        </dl>
+      </div>
+
+      <div class="hx-visual-wrap">
+        <div class="hx-visual hx-enter" id="hxVisual">
+          <p class="hx-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg><span class="hx-hint-hover">Hover to see how a bill is built</span><span class="hx-hint-tap">Tap to see how a bill is built</span></p>
+          <button class="hx-hit" id="hxHit" type="button" aria-expanded="false" aria-label="Show the five layers that build a hostel bill"></button>
+        </div>
+        <ul class="hx-stage-list" id="hxStageList" aria-label="How a hostel bill is built"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARRIVAL: the hostel's main entrance -->
+  <section class="hx-arrival" aria-labelledby="arrivalTitle">
+    <div class="hx-frame">
+      <figure class="hx-arrival-card reveal">
+        <img src="/images/entrance.jpg" width="1152" height="519" alt="Main entrance of the hostel: the boundary wall with blue notice boards, the front gate and the two-storey building behind coconut palms" fetchpriority="high">
+        <figcaption class="hx-arrival-cap">
+          <span class="hx-arrival-kicker">Welcome home</span>
+          <h2 id="arrivalTitle">Through these gates, every month runs on one clear bill.</h2>
+          <p>Rooms, mess and maintenance for every resident, billed from a single place and readable by every student.</p>
+        </figcaption>
+        <ul class="hx-arrival-tags" aria-label="Inside the hostel">
+          <li><b>Rooms</b><span>Shared dorms</span></li>
+          <li><b>Mess</b><span>Dining hall and kitchen</span></li>
+          <li><b>Office</b><span>Warden and accounts</span></li>
+        </ul>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-center-head reveal">
+        <span class="eyebrow eyebrow--dark">Impact that matters</span>
+        <h2 class="section-title">Making hostel billing effortless.</h2>
+        <p class="section-desc">
+          Automated fee calculations, transparent itemised breakdowns, and role-based workflows replace manual spreadsheets and billing errors.
+        </p>
+      </div>
+
+      <div class="stats-grid">
+        <!-- Shape 1: Mint Hexagon -->
+        <div class="stat-shape-card reveal" style="--delay: 40ms">
+          <svg class="stat-shape-bg" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+            <path d="M100 10C106 6 114 6 120 10L196 54C202 58 206 64 206 72V148C206 156 202 162 196 166L120 210C114 214 106 214 100 210L24 166C18 162 14 156 14 148V72C14 64 18 58 24 54L100 10Z" fill="#77E4B6"/>
+          </svg>
+          <div class="stat-content">
+            <div class="stat-value">100%</div>
+            <div class="stat-label">Itemised fee transparency</div>
+          </div>
+        </div>
+
+        <!-- Shape 2: Lavender Pill Oval -->
+        <div class="stat-shape-card reveal" style="--delay: 110ms">
+          <svg class="stat-shape-bg" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+            <rect x="26" y="8" width="168" height="204" rx="84" fill="#DEC9FF"/>
+          </svg>
+          <div class="stat-content">
+            <div class="stat-value">4</div>
+            <div class="stat-label">Dedicated role portals</div>
+          </div>
+        </div>
+
+        <!-- Shape 3: Coral 4-Point Star -->
+        <div class="stat-shape-card reveal" style="--delay: 180ms">
+          <svg class="stat-shape-bg" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+            <path d="M110 8C124 62 158 96 212 110C158 124 124 158 110 212C96 158 62 124 8 110C62 96 96 62 110 8Z" fill="#EE522D"/>
+          </svg>
+          <div class="stat-content">
+            <div class="stat-value">10x</div>
+            <div class="stat-label">Faster monthly bill runs</div>
+          </div>
+        </div>
+
+        <!-- Shape 4: Lavender Scalloped Circle -->
+        <div class="stat-shape-card reveal" style="--delay: 250ms">
+          <svg class="stat-shape-bg" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+            <path d="M110 8C123 8 130 20 142 24C154 28 167 20 176 29C185 38 177 51 181 63C185 75 197 82 197 95C197 108 185 115 181 127C177 139 185 152 176 161C167 170 154 162 142 166C130 170 123 182 110 182C97 182 90 170 78 166C66 162 53 170 44 161C35 152 43 139 39 127C35 115 23 108 23 95C23 82 35 75 39 63C43 51 35 38 44 29C53 20 66 28 78 24C90 20 97 8 110 8Z" transform="translate(0 15)" fill="#DEC9FF"/>
+          </svg>
+          <div class="stat-content">
+            <div class="stat-value">PDF</div>
+            <div class="stat-label">&amp; Excel CSV exports ready</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: CORE CAPABILITIES (6 COLORFUL CARDS) -->
+  <section class="section section--offwhite" id="features">
+    <div class="container">
+      <div class="split-header reveal">
+        <div class="split-header-left">
+          <span class="eyebrow eyebrow--dark">Everything in one place</span>
+          <h2 class="section-title">One billing system. Every hostel need.</h2>
+        </div>
+        <div class="split-header-right">
+          <p class="section-desc">
+            Bring student records, rate configuration, monthly bill generation, and fee collection into one connected portal.
+          </p>
+        </div>
+      </div>
+
+      <div class="cards-grid-3">
+        <!-- Card 1 -->
+        <article class="capability-card card-theme--slate reveal" style="--delay: 30ms">
+          <div class="capability-icon-box">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#38092F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <h3>Student &amp; room records</h3>
+            <p>Register students, allot rooms and blocks with capacity checks, and keep fee categories in one database.</p>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="capability-card card-theme--blue reveal" style="--delay: 90ms">
+          <div class="capability-icon-box">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2F7CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </div>
+          <div>
+            <h3>Rate configuration</h3>
+            <p>The admin sets room rent, mess rate per day, maintenance fee, due days and fine rules in one place.</p>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="capability-card card-theme--amber reveal" style="--delay: 150ms">
+          <div class="capability-icon-box">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#8A4B08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <div>
+            <h3>Bill generation</h3>
+            <p>Monthly itemised bills from mess attendance and room charges, with preview, correction and a change log.</p>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="capability-card card-theme--mint reveal" style="--delay: 210ms">
+          <div class="capability-icon-box">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#135D3C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </div>
+          <div>
+            <h3>Payments and dues</h3>
+            <p>Record full or partial payments with instant receipt numbers, print receipts and track overdue bills.</p>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="capability-card card-theme--peach reveal" style="--delay: 270ms">
+          <div class="capability-icon-box">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#8D320E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <div>
+            <h3>Reports and access</h3>
+            <p>Role-based logins, collection and defaulter reports with Excel CSV export, and a dedicated student portal.</p>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="capability-card card-theme--green reveal" style="--delay: 330ms">
+          <div class="capability-icon-box">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2D7A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          </div>
+          <div>
+            <h3>Print &amp; PDF ready</h3>
+            <p>Every finalised bill and payment receipt formats cleanly for printing or saving directly as a PDF document.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: LAVENDER SHOWCASE BANNER -->
+  <section class="showcase-banner">
+    <!-- Decorative floating organic blobs -->
+    <svg class="deco-blob deco-blob--yellow" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+      <path d="M80 10C102 10 118 32 134 46C150 60 154 88 142 110C130 132 104 150 78 148C52 146 24 128 16 102C8 76 22 44 42 28C62 12 58 10 80 10Z" fill="#FFD23F"/>
+    </svg>
+    <svg class="deco-blob deco-blob--coral" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+      <path d="M58 12C82 8 106 32 108 60C110 88 86 112 58 108C30 104 10 78 14 50C18 22 34 16 58 12Z" fill="#EE522D"/>
+    </svg>
+    <svg class="deco-blob deco-blob--blue" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+      <path d="M72 14C102 14 128 40 126 72C124 104 98 128 66 126C34 124 12 96 14 64C16 32 42 14 72 14Z" fill="#2F7CF6"/>
+    </svg>
+
+    <div class="container">
+      <h2 class="showcase-headline reveal">Experience billing that works for everyone.</h2>
+
+      <div class="showcase-stage reveal" style="--delay: 120ms">
+        <div class="showcase-panel">
+          <div class="showcase-metric">
+            <div class="showcase-metric-label">Bill Formula</div>
+            <div class="showcase-metric-val">Auto-Split</div>
+            <div class="showcase-metric-note">Room rent + (days × mess rate) + equal utility share + maintenance + fines</div>
+          </div>
+          <div class="showcase-metric">
+            <div class="showcase-metric-label">Corrections</div>
+            <div class="showcase-metric-val">Full Audit</div>
+            <div class="showcase-metric-note">Every draft bill adjustment is saved in the change log before finalising</div>
+          </div>
+          <div class="showcase-metric">
+            <div class="showcase-metric-label">Due Tracking</div>
+            <div class="showcase-metric-val">Overdue Alerts</div>
+            <div class="showcase-metric-note">Automatic due dates and defaulter lists with one-click CSV export</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: WORKFLOW SPLIT ("One front door") -->
+  <section class="section" id="workflow">
+    <div class="container workflow-grid">
+      <div class="reveal">
+        <span class="eyebrow eyebrow--dark">Monthly routine</span>
+        <h2 class="section-title">One front door to accurate bills.</h2>
+        <p class="section-desc">
+          Whether a warden is marking daily mess attendance, an accountant is issuing receipts, or a student is downloading a bill, the workflow stays simple.
+        </p>
+
+        <div class="workflow-steps">
+          <button type="button" class="workflow-step is-active" data-step="attendance">
+            <span class="step-dot step-dot--coral">1</span>
+            <div>
+              <h4>Mark mess attendance</h4>
+              <p>Record daily mess presence for every active student.</p>
+            </div>
+          </button>
+
+          <button type="button" class="workflow-step" data-step="charges">
+            <span class="step-dot step-dot--blue">2</span>
+            <div>
+              <h4>Enter room charges</h4>
+              <p>Add electricity, water and other fees per room.</p>
+            </div>
+          </button>
+
+          <button type="button" class="workflow-step" data-step="generate">
+            <span class="step-dot step-dot--mint">3</span>
+            <div>
+              <h4>Generate &amp; correct bills</h4>
+              <p>Create draft bills, review changes, and finalise.</p>
+            </div>
+          </button>
+
+          <button type="button" class="workflow-step" data-step="collect">
+            <span class="step-dot step-dot--lavender">4</span>
+            <div>
+              <h4>Collect payments &amp; export</h4>
+              <p>Record full or partial payments, print PDFs &amp; export CSV.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="workflow-preview reveal" style="--delay: 140ms">
+        <div class="workflow-preview-card" id="workflowPreviewCard">
+          <span class="eyebrow eyebrow--dark" id="wfTag">Step 01 · Daily Mess Attendance</span>
+          <h3 style="font-size: 22px; font-weight: 800; margin-bottom: 10px;" id="wfTitle">Track meals present for every student</h3>
+          <p style="font-size: 14px; color: var(--plum-muted); margin-bottom: 20px;" id="wfDesc">
+            Wardens mark daily mess attendance in seconds. At month end, total days present are multiplied automatically by the configured daily mess rate.
+          </p>
+          <div class="bill-mock-rows" id="wfRows">
+            <div class="bill-mock-row"><span>Active Students Marked</span><strong>8 students</strong></div>
+            <div class="bill-mock-row"><span>Mess Rate per Day</span><strong>₹120 / day</strong></div>
+            <div class="bill-mock-row"><span>Sample Attendance</span><strong>26 days present</strong></div>
+          </div>
+        </div>
+
+        <div class="preview-badge-mint">
+          <strong id="wfMetricVal">Days × Rate</strong>
+          <span id="wfMetricLabel">Automatic mess calculation</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: MINT WHY-US SECTION -->
+  <section class="section section--mint" id="why">
+    <div class="container">
+      <div class="split-header reveal">
+        <div class="split-header-left">
+          <span class="eyebrow">Why Hostel Bill Generator</span>
+          <h2 class="section-title">Billing should feel easy, not overwhelming</h2>
+        </div>
+        <div class="split-header-right">
+          <p class="section-desc" style="color: var(--plum); opacity: 0.85; margin-bottom: 16px;">
+            Everything from room allotment to overdue tracking lives in one clean, auditable system.
+          </p>
+          <a class="btn btn--primary btn--sm" href="/login.html">Open the system</a>
+        </div>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card reveal" style="--delay: 30ms">
+          <div class="why-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <div>
+            <h4>Clearer breakdowns</h4>
+            <p>Students see exact room rent, mess days, utility shares, maintenance and fines.</p>
+          </div>
+        </div>
+
+        <div class="why-card reveal" style="--delay: 90ms">
+          <div class="why-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <h4>Faster bill runs</h4>
+            <p>Generate monthly draft bills for all active students in one click instead of hours.</p>
+          </div>
+        </div>
+
+        <div class="why-card reveal" style="--delay: 150ms">
+          <div class="why-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </div>
+          <div>
+            <h4>Audit change log</h4>
+            <p>Every correction to a draft bill is recorded with reason and timestamp.</p>
+          </div>
+        </div>
+
+        <div class="why-card reveal" style="--delay: 210ms">
+          <div class="why-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div>
+            <h4>Less manual work</h4>
+            <p>Eliminates spreadsheet errors and repetitive monthly fee calculations.</p>
+          </div>
+        </div>
+
+        <div class="why-card reveal" style="--delay: 270ms">
+          <div class="why-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div>
+            <h4>Partial payments</h4>
+            <p>Record full or partial payments with automatic receipt numbers and balances.</p>
+          </div>
+        </div>
+
+        <div class="why-card reveal" style="--delay: 330ms">
+          <div class="why-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <h4>Role-based access</h4>
+            <p>Dedicated menus and permissions for Admin, Warden, Accountant and Students.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- GALLERY: life at the hostel -->
+  <section class="section hx-gallery" id="gallery" aria-labelledby="galleryTitle">
+    <div class="container">
+      <div class="g-head reveal">
+        <div>
+          <span class="eyebrow eyebrow--dark">Inside the hostel</span>
+          <h2 class="section-title" id="galleryTitle">A look around the place we bill for.</h2>
+        </div>
+        <p class="section-desc">From the dormitories to the mess hall and the warden's office. Select any photo to see it full size.</p>
+      </div>
+      <ul class="g-grid reveal" id="galleryGrid">
+        <li class="g-item g-feature"><button class="g-open" type="button" data-index="0" aria-label="Open photo: Hostel building and garden">
+          <img src="/images/building-garden.jpg" width="1152" height="519" alt="The two-storey hostel blocks around the central garden" loading="lazy" decoding="async">
+          <span class="g-cap"><b>Hostel building and garden</b><span>Campus</span></span>
+        </button></li>
+        <li class="g-item g-tall"><button class="g-open" type="button" data-index="1" aria-label="Open photo: Dining hall">
+          <img src="/images/dining-hall.jpg" width="1200" height="1248" alt="The granite-floored dining hall with long serving counters" loading="lazy" decoding="async">
+          <span class="g-cap"><b>Dining hall</b><span>Mess</span></span>
+        </button></li>
+        <li class="g-item g-tall"><button class="g-open" type="button" data-index="2" aria-label="Open photo: Mess hall">
+          <img src="/images/dining-hall-2.jpg" width="1200" height="1248" alt="Another view down the length of the mess hall" loading="lazy" decoding="async">
+          <span class="g-cap"><b>Mess hall</b><span>Mess</span></span>
+        </button></li>
+        <li class="g-item g-wide"><button class="g-open" type="button" data-index="3" aria-label="Open photo: Shared dormitory">
+          <img src="/images/dorm-room.jpg" width="1600" height="864" alt="A shared dormitory room with steel bunk beds and large windows" loading="lazy" decoding="async">
+          <span class="g-cap"><b>Shared dormitory</b><span>Rooms</span></span>
+        </button></li>
+        <li class="g-item "><button class="g-open" type="button" data-index="4" aria-label="Open photo: Bunk beds">
+          <img src="/images/dorm-beds.jpg" width="1599" height="720" alt="Bunk beds with storage cabinets in a resident's room" loading="lazy" decoding="async">
+          <span class="g-cap"><b>Bunk beds</b><span>Rooms</span></span>
+        </button></li>
+        <li class="g-item "><button class="g-open" type="button" data-index="5" aria-label="Open photo: Warden's office">
+          <img src="/images/office.jpg" width="1599" height="720" alt="The warden's office with records cabinets and a desk" loading="lazy" decoding="async">
+          <span class="g-cap"><b>Warden's office</b><span>Office</span></span>
+        </button></li>
+        <li class="g-item g-wide"><button class="g-open" type="button" data-index="6" aria-label="Open photo: Kitchen">
+          <img src="/images/kitchen.jpg" width="1599" height="720" alt="The tiled hostel kitchen with large cooking vessels" loading="lazy" decoding="async">
+          <span class="g-cap"><b>Kitchen</b><span>Mess</span></span>
+        </button></li>
+        <li class="g-item "><button class="g-open" type="button" data-index="7" aria-label="Open photo: Store room">
+          <img src="/images/store-room.jpg" width="1600" height="768" alt="Steel storage containers on the store room shelves" loading="lazy" decoding="async">
+          <span class="g-cap"><b>Store room</b><span>Mess</span></span>
+        </button></li>
+        <li class="g-item "><button class="g-open" type="button" data-index="8" aria-label="Open photo: Dining tables">
+          <img src="/images/dining-tables.jpg" width="1599" height="720" alt="Rows of long dining tables and benches" loading="lazy" decoding="async">
+          <span class="g-cap"><b>Dining tables</b><span>Mess</span></span>
+        </button></li>
+        <li class="g-item g-wide"><button class="g-open" type="button" data-index="9" aria-label="Open photo: Wash area">
+          <img src="/images/wash-area.jpg" width="1600" height="864" alt="The granite wash area with sinks along the wall" loading="lazy" decoding="async">
+          <span class="g-cap"><b>Wash area</b><span>Common</span></span>
+        </button></li>
+        <li class="g-item g-wide"><button class="g-open" type="button" data-index="10" aria-label="Open photo: Corridor">
+          <img src="/images/corridor.jpg" width="1600" height="792" alt="A long corridor beside the dining area" loading="lazy" decoding="async">
+          <span class="g-cap"><b>Corridor</b><span>Common</span></span>
+        </button></li>
+      </ul>
+    </div>
+    <dialog class="g-lightbox" id="galleryBox" aria-label="Photo viewer">
+      <figure>
+        <img id="gbImg" src="" alt="">
+        <figcaption><b id="gbTitle"></b><span id="gbArea"></span><span class="g-count" id="gbCount"></span></figcaption>
+      </figure>
+      <button class="g-nav g-prev" type="button" id="gbPrev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button class="g-nav g-next" type="button" id="gbNext" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button class="g-close" type="button" id="gbClose" aria-label="Close photo viewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </dialog>
+  </section>
+
+  <!-- SECTION 7: ROLE-BASED PORTALS -->
+  <section class="section" id="roles">
+    <div class="container">
+      <div class="split-header reveal">
+        <div class="split-header-left">
+          <span class="eyebrow eyebrow--dark">Role-based access</span>
+          <h2 class="section-title">Designed for every role in your hostel</h2>
+        </div>
+        <div class="split-header-right">
+          <p class="section-desc">
+            Each user logs into a focused workspace with only the tools and records they need.
+          </p>
+        </div>
+      </div>
+
+      <div class="roles-grid">
+        <div class="role-card reveal" style="--delay: 40ms">
+          <div>
+            <span class="role-tag role-tag--admin">Admin</span>
+            <h3>System Control</h3>
+            <p>Configures blocks, rooms, billing rates, due days, fine rules, and manages staff user accounts.</p>
+          </div>
+          <a class="role-link" href="/login.html">Log in as Admin &rarr;</a>
+        </div>
+
+        <div class="role-card reveal" style="--delay: 110ms">
+          <div>
+            <span class="role-tag role-tag--warden">Warden</span>
+            <h3>Daily Operations</h3>
+            <p>Manages student records, daily mess attendance, room utility charges, fines, and bill generation.</p>
+          </div>
+          <a class="role-link" href="/login.html">Log in as Warden &rarr;</a>
+        </div>
+
+        <div class="role-card reveal" style="--delay: 180ms">
+          <div>
+            <span class="role-tag role-tag--accountant">Accountant</span>
+            <h3>Payments &amp; Dues</h3>
+            <p>Records full or partial payments, generates receipts, tracks overdue bills and exports reports.</p>
+          </div>
+          <a class="role-link" href="/login.html">Log in as Accountant &rarr;</a>
+        </div>
+
+        <div class="role-card reveal" style="--delay: 250ms">
+          <div>
+            <span class="role-tag role-tag--student">Student</span>
+            <h3>Self-Service Portal</h3>
+            <p>Registers with their USN, views finalised monthly bills, checks payment history and saves PDFs.</p>
+          </div>
+          <a class="role-link" href="/register.html">Student registration &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: FAQ ACCORDION -->
+  <section class="section section--offwhite faq-section" id="faq">
+    <svg class="deco-blob deco-blob--yellow" style="top: 80px; left: -30px; width: 140px;" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+      <path d="M80 10C102 10 118 32 134 46C150 60 154 88 142 110C130 132 104 150 78 148C52 146 24 128 16 102C8 76 22 44 42 28C62 12 58 10 80 10Z" fill="#FFD23F"/>
+    </svg>
+    <svg class="deco-blob deco-blob--blue" style="top: 60px; right: -30px; width: 140px;" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+      <path d="M70 8C86 42 100 54 132 70C100 86 86 98 70 132C54 98 40 86 8 70C40 54 54 42 70 8Z" fill="#DEC9FF"/>
+    </svg>
+
+    <div class="container">
+      <div class="section-center-head reveal">
+        <span class="eyebrow eyebrow--dark">Frequently Asked Questions</span>
+        <h2 class="section-title">Have questions?<br>We have answers.</h2>
+      </div>
+
+      <div class="faq-list reveal" style="--delay: 80ms">
+        <div class="faq-item is-open">
+          <button type="button" class="faq-trigger" aria-expanded="true">
+            <span>How are monthly hostel bills calculated?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <div class="faq-answer">
+                Each student’s monthly bill combines their room rent, mess charges (days present × daily mess rate), their equal share of room electricity, water and other charges, the maintenance fee, and any fines for that month.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>How are electricity and water charges split among roommates?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <div class="faq-answer">
+                The warden enters total monthly electricity, water, and other charges per room. The system automatically divides those room charges equally among all active students allotted to that room.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Can a draft bill be corrected before finalising?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <div class="faq-answer">
+                Yes. Generated bills start as drafts so the warden can preview and adjust amounts if needed. Every edit is saved in the audit change log before the bill is finalised and visible to students.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>How do students register for their portal?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <div class="faq-answer">
+                Students open the Student registration page and register using the USN already entered by the warden, ensuring only verified hostel students can create a login and view their bills.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Can bills and reports be saved as PDF or Excel?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <div class="faq-answer">
+                Yes. Any itemised bill or payment receipt can be printed or saved as PDF directly from the browser, and collection and defaulter reports include one-click Excel (CSV) export.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 9 & 10: DARK PLUM STARBURST CTA + ROUNDED WHITE FOOTER -->
+  <footer class="hx-footer" id="contact">
+    <div class="hx-frame">
+      <div class="hx-cta reveal">
+        <div class="hx-cta-glow" aria-hidden="true"></div>
+        <div class="hx-cta-copy">
+          <p class="hx-cta-kicker"><span class="hx-dot" aria-hidden="true"></span>Ready for month end</p>
+          <h2>Give your hostel a calmer way to bill.</h2>
+          <p>Attendance, room charges, fines, bills, receipts and dues, all in one place for admins, wardens, accounts and students.</p>
+          <div class="hx-ctas">
+            <a class="hx-btn hx-btn--accent hx-btn--lg hx-flip" href="/login.html"><span class="hx-flip-box"><span class="hx-flip-face">Open the system <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span class="hx-flip-face hx-flip-back" aria-hidden="true">Open the system <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></span></a>
+            <a class="hx-btn hx-btn--glass hx-btn--lg" href="/register.html">Student registration</a>
+          </div>
+        </div>
+        <ul class="hx-cta-chips" aria-label="What is included">
+          <li>Student records</li><li>Mess attendance</li><li>Room charges</li><li>PDF receipts</li><li>Due tracking</li><li>CSV reports</li>
+        </ul>
+      </div>
+
+      <div class="hx-foot">
+        <div class="hx-foot-brand">
+          <a class="hx-brand" href="/" aria-label="Hostel Bill Generator home">
+            <svg class="hx-mark" viewBox="-25 -25 50 50" aria-hidden="true"><path d="M0 -21.5L21 -4.6Q23 -3 21.6 -1.2Q20.8 0 19 0H18V16Q18 21 13 21H-13Q-18 21 -18 16V0H-19Q-20.8 0 -21.6 -1.2Q-23 -3 -21 -4.6Z" fill="#FF7A2F"/><path d="M-5 21V9.5Q-5 5 0 5Q5 5 5 9.5V21Z" fill="#FFF4EC"/></svg>
+            <span>hostelbill</span>
+          </a>
+          <p>Accurate monthly hostel bills, mess attendance, room charges, payments and reports in one calm system.</p>
+        </div>
+        <nav class="hx-foot-col" aria-label="System"><h5>System</h5><a href="/login.html">Log in</a><a href="/register.html">Student registration</a><a href="#workflow">Monthly routine</a><a href="#faq">FAQ</a></nav>
+        <nav class="hx-foot-col" aria-label="Modules"><h5>Modules</h5><a href="#features">Student &amp; room records</a><a href="#features">Rate configuration</a><a href="#features">Bill generation</a><a href="#features">Payments &amp; dues</a></nav>
+        <nav class="hx-foot-col" aria-label="Portals"><h5>Portals</h5><a href="#roles">Admin</a><a href="#roles">Warden</a><a href="#roles">Accountant</a><a href="#roles">Student</a></nav>
+      </div>
+      <div class="hx-foot-bottom"><span>Hostel Bill Generator</span><span>Automated monthly billing &amp; fee management</span></div>
+    </div>
+  </footer>
+
+  <script src="/js/landing.js"></script>
+  <script src="/js/hearth-hero.js?v=3"></script>
+  <script src="/js/gallery.js?v=1"></script>
+</body>
+</html>

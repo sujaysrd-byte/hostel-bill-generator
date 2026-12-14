@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - Hostel Bill Generator</title>
+  <link rel="stylesheet" href="/css/style.css?v=18">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">Hostel Bill Generator</div>
+      <nav id="nav" aria-label="Sections"></nav>
+      <div class="foot"><b>Month-end routine</b>Attendance, room charges, fines, then generate and finalise bills.</div>
+    </aside>
+    <div class="content">
+      <header class="pagebar">
+        <button id="menuBtn" class="iconbtn" type="button" aria-label="Toggle menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <h1 id="pageTitle">Dashboard</h1>
+        <div class="tools">
+          <span class="chip date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="today"></span></span>
+          <span class="chip who"><span class="avatar" id="whoInitials" aria-hidden="true"></span><span><strong id="whoName"></strong><small id="whoRole"></small></span></span>
+          <button class="iconbtn" type="button" id="logoutBtn" aria-label="Log out" title="Log out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+        </div>
+      </header>
+      <main id="main"><p class="empty">Loading...</p></main>
+    </div>
+  </div>
+  <div id="toast" aria-live="polite"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js?v=8"></script>
+  <script src="/js/dues.js?v=2"></script>
+  <script src="/js/app.js?v=6"></script>
+</body>
+</html>

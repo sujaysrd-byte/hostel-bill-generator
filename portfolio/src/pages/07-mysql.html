@@ -1,0 +1,167 @@
+<!--title: MySQL | Sujay R Dhang-->
+<style>
+.er{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tb{position:relative;padding:16px;border-radius:18px;border:1px solid var(--edge);background:rgba(255,255,255,.03);cursor:default;transition:opacity .35s,border-color .35s,background .35s,box-shadow .35s,transform .45s var(--spring)}
+.tb h3{display:flex;align-items:center;justify-content:space-between;gap:8px;font:500 14px var(--mono);letter-spacing:0;color:var(--text)}
+.tb h3 span{font:11px var(--mono);color:var(--faint)}
+.tb ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:3px}
+.tb li{font:12px var(--mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb li.pk{color:var(--ember-2)}.tb li.fk{color:var(--teal)}
+.er.hl .tb{opacity:.3}
+.er.hl .tb.me{opacity:1;border-color:var(--ember);background:rgba(255,122,47,.1);box-shadow:0 0 34px -10px rgba(255,122,47,.6);transform:translateY(-3px)}
+.er.hl .tb.rel{opacity:1;border-color:rgba(45,212,191,.55);background:rgba(45,212,191,.07)}
+.er-legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--muted)}
+.er-legend span::before{content:"";display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:3px;background:var(--c)}
+.flow{counter-reset:f;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.flow .glass{padding:24px}
+.flow .glass::before{display:none}
+.flow h3{font-size:18px;letter-spacing:-.02em;margin:12px 0 8px}
+.flow p{color:var(--muted);font-size:14.5px}
+.flow .n{font:12px var(--mono);color:var(--teal);letter-spacing:.08em}
+@media (max-width:980px){.er{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.er,.flow{grid-template-columns:1fr}}
+</style>
+
+<bg a="#2dd4bf" b="#60a5fa"/>
+
+<main class="page">
+  <div class="wrap">
+
+    <section class="ch-hero" aria-labelledby="t">
+      <div class="glass strong ch-hero-main" data-reveal>
+        <div class="ch-tag"><span class="pill"><i></i>Chapter 06</span><span class="pill mono">MySQL · mysql2</span></div>
+        <h1 class="h1 split" id="t">Data you can <span class="serif grad">trust</span>.</h1>
+        <p class="lead">A billing system is only as good as its data. I designed a relational schema of 12 tables in MySQL, used unique keys so the same bill or attendance mark can never be stored twice, and let the database do the arithmetic, so every rupee is calculated in one place.</p>
+      </div>
+      <div class="glass" data-reveal style="--d:.12s">
+        <div class="ch-big" aria-hidden="true">SQL</div>
+        <dl class="ch-facts" style="margin-top:18px">
+          <div><dt>Tables</dt><dd>12</dd></div>
+          <div><dt>Driver</dt><dd>mysql2 for Node.js</dd></div>
+          <div><dt>Setup</dt><dd class="mono">npm run setup</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="t2">
+      <div class="sec-head">
+        <div><span class="kicker"><b>01</b>&nbsp;What I learned</span><h2 class="h2 split" id="t2">Thinking in <span class="serif grad">tables</span>.</h2></div>
+        <p class="lead" data-reveal>Database concepts I used to keep the hostel's money accurate.</p>
+      </div>
+      <div class="grid learn" data-stagger=".07">
+        <div class="glass tilt" style="--c:#2dd4bf"><span class="k">MODELLING</span><h3>One fact, one place</h3><p>Rooms, students, rates and bills each get their own table, linked by id columns instead of repeating data.</p></div>
+        <div class="glass tilt" style="--c:#60a5fa"><span class="k">KEYS</span><h3>Unique constraints</h3><p><code>UNIQUE (student_id, bill_month)</code> means one bill per student per month, enforced by the database itself.</p></div>
+        <div class="glass tilt" style="--c:#8b7bff"><span class="k">TYPES</span><h3>DECIMAL for money</h3><p>Amounts use <code>DECIMAL(10,2)</code>, not floating point, so totals never drift by a paisa.</p></div>
+        <div class="glass tilt" style="--c:#ff7a2f"><span class="k">QUERIES</span><h3>Joins &amp; subqueries</h3><p>One <code>INSERT … SELECT</code> builds every student's bill from rent, attendance, shared charges, rates and fines.</p></div>
+        <div class="glass tilt" style="--c:#ff6b9a"><span class="k">AGGREGATES</span><h3>Reports with SQL</h3><p><code>SUM</code>, <code>COUNT</code> and <code>GROUP BY</code> power the dashboard's collection chart, dues list and defaulter report.</p></div>
+        <div class="glass tilt" style="--c:#a3e635"><span class="k">SAFETY</span><h3>Escaped input</h3><p>Every user value passes through the driver's escaping before it reaches a query, guarding against SQL injection.</p></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="t3">
+      <div class="sec-head">
+        <div><span class="kicker"><b>02</b>&nbsp;Interactive</span><h2 class="h2 split" id="t3">Explore the <span class="serif grad">schema</span>.</h2></div>
+        <p class="lead" data-reveal>Hover or tap a table to light up the tables it is linked to.</p>
+      </div>
+      <div class="glass demo" data-reveal>
+        <div class="demo-head"><span class="live">12 tables</span><div class="er-legend"><span style="--c:#ffb27c">Primary key</span><span style="--c:#2dd4bf">Links to another table</span></div></div>
+        <div class="er" id="er"></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="t4">
+      <div class="sec-head">
+        <div><span class="kicker"><b>03</b>&nbsp;The key query</span><h2 class="h2 split" id="t4">How one SQL statement writes every <span class="serif grad">bill</span>.</h2></div>
+        <p class="lead" data-reveal>Generating a month's bills is a single <code>INSERT … SELECT</code>. Here is what it does, step by step.</p>
+      </div>
+      <div class="flow" data-stagger=".08">
+        <div class="glass"><span class="n">STEP 01</span><h3>Pick the students</h3><p>Joins each active student to their room to read the monthly rent.</p></div>
+        <div class="glass"><span class="n">STEP 02</span><h3>Count mess days</h3><p>Counts the days marked present in that month and multiplies by the current mess rate.</p></div>
+        <div class="glass"><span class="n">STEP 03</span><h3>Split shared bills</h3><p>Divides the room's electricity, water and other charges by the number of active roommates.</p></div>
+        <div class="glass"><span class="n">STEP 04</span><h3>Add and save</h3><p>Adds maintenance and fines, sets the due date, and inserts a Draft bill, skipping students who already have one.</p></div>
+      </div>
+      <div class="grid g2" style="margin-top:20px">
+<win file="createtables.js · bills" lang="sql">
+CREATE TABLE IF NOT EXISTS bills (
+  bill_id INT AUTO_INCREMENT PRIMARY KEY,
+  student_id INT,
+  bill_month CHAR(7),
+  room_rent DECIMAL(10,2) DEFAULT 0,
+  mess_days INT DEFAULT 0,
+  mess_rate DECIMAL(10,2) DEFAULT 0,
+  mess_amount DECIMAL(10,2) DEFAULT 0,
+  electricity_share DECIMAL(10,2) DEFAULT 0,
+  water_share DECIMAL(10,2) DEFAULT 0,
+  maintenance DECIMAL(10,2) DEFAULT 0,
+  fines DECIMAL(10,2) DEFAULT 0,
+  total_amount DECIMAL(12,2) DEFAULT 0,
+  paid_amount DECIMAL(12,2) DEFAULT 0,
+  status VARCHAR(20) DEFAULT 'Draft',
+  due_date DATE,
+  UNIQUE KEY uq_bill (student_id, bill_month)
+)
+</win>
+<win file="app.js · billSql() (excerpt)" lang="sql">
+INSERT IGNORE INTO bills (student_id, bill_month, room_rent,
+       mess_days, mess_rate, mess_amount, ..., total_amount, status, due_date)
+SELECT x.student_id, x.bill_month, x.room_rent,
+       x.mess_days, x.mess_rate, ROUND(x.mess_days * x.mess_rate, 2), ...,
+       ROUND(x.room_rent + x.mess_days * x.mess_rate
+             + x.e + x.w + x.o + x.maint + x.fines, 2),
+       'Draft',
+       DATE_ADD(LAST_DAY(CONCAT(x.bill_month, '-01')),
+                INTERVAL CAST(x.due_days AS SIGNED) DAY)
+FROM (SELECT s.student_id, r.monthly_rent AS room_rent,
+        (SELECT COUNT(*) FROM mess_attendance a
+          WHERE a.student_id = s.student_id AND a.present = 1
+            AND DATE_FORMAT(a.att_date, '%Y-%m') = '2026-09') AS mess_days,
+        ROUND(IFNULL(rc.electricity, 0) / (SELECT COUNT(*) FROM students s2
+              WHERE s2.room_id = s.room_id AND s2.status = 'Active'), 2) AS e,
+        ...
+      FROM students s JOIN rooms r ON r.room_id = s.room_id
+      LEFT JOIN room_charges rc ON rc.room_id = s.room_id ...) x
+</win>
+      </div>
+    </section>
+
+    <next page="project" title="The <span class='serif grad'>Hostel Bill Generator</span>"/>
+  </div>
+</main>
+<script>
+(function () {
+  var T = [
+    ['users', ['user_id', 'name', 'email', 'password_hash', 'role_key', 'status'], ['sessions', 'students']],
+    ['sessions', ['token', 'user_id', 'expires_at'], ['users']],
+    ['blocks', ['block_id', 'block_name'], ['rooms']],
+    ['rooms', ['room_id', 'block_id', 'room_number', 'capacity', 'monthly_rent'], ['blocks', 'students', 'room_charges']],
+    ['students', ['student_id', 'user_id', 'name', 'usn', 'room_id', 'status'], ['users', 'rooms', 'mess_attendance', 'fines', 'bills', 'payments']],
+    ['rates', ['rate_id', 'rate_key', 'rate_label', 'rate_value'], ['bills']],
+    ['mess_attendance', ['att_id', 'student_id', 'att_date', 'present'], ['students']],
+    ['room_charges', ['charge_id', 'room_id', 'bill_month', 'electricity', 'water'], ['rooms']],
+    ['fines', ['fine_id', 'student_id', 'bill_month', 'amount', 'reason'], ['students']],
+    ['bills', ['bill_id', 'student_id', 'bill_month', 'total_amount', 'paid_amount', 'status'], ['students', 'payments', 'bill_changes', 'rates']],
+    ['bill_changes', ['change_id', 'bill_id', 'field_name', 'old_value', 'new_value'], ['bills']],
+    ['payments', ['payment_id', 'bill_id', 'student_id', 'amount', 'pay_mode', 'receipt_no'], ['bills', 'students']]
+  ];
+  var er = document.getElementById('er');
+  var cards = {};
+  T.forEach(function (t, i) {
+    var card = document.createElement('div');
+    card.className = 'tb'; card.tabIndex = 0; card.setAttribute('data-reveal', ''); card.style.setProperty('--d', (i * 0.04).toFixed(2) + 's');
+    var h = document.createElement('h3'); h.textContent = t[0];
+    var n = document.createElement('span'); n.textContent = String(i + 1).padStart(2, '0'); h.appendChild(n);
+    var ul = document.createElement('ul');
+    t[1].forEach(function (col, c) {
+      var li = document.createElement('li'); li.textContent = col;
+      if (c === 0) li.className = 'pk'; else if (/_id$/.test(col)) li.className = 'fk';
+      ul.appendChild(li);
+    });
+    card.appendChild(h); card.appendChild(ul); er.appendChild(card);
+    cards[t[0]] = card;
+    var on = function () { er.classList.add('hl'); card.classList.add('me'); t[2].forEach(function (r) { cards[r] && cards[r].classList.add('rel'); }); };
+    var off = function () { er.classList.remove('hl'); Object.keys(cards).forEach(function (k) { cards[k].classList.remove('me', 'rel'); }); };
+    card.addEventListener('mouseenter', on); card.addEventListener('focus', on);
+    card.addEventListener('mouseleave', off); card.addEventListener('blur', off);
+  });
+})();
+</script>

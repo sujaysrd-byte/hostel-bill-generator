@@ -1,0 +1,96 @@
+<!--title: About me | Sujay R Dhang-->
+<style>
+.profile{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:clamp(18px,3vw,36px);align-items:stretch}
+.portrait{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:24px}
+.photo{position:relative;margin:4px 0 0;border-radius:24px;padding:2px;background:conic-gradient(from 210deg,var(--ember),var(--rose),var(--violet),var(--teal),var(--ember));box-shadow:0 40px 80px -36px rgba(255,122,47,.7)}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;border-radius:22px;background:#1a1a1f}
+.photo::after{content:"";position:absolute;inset:2px;border-radius:22px;pointer-events:none;background:linear-gradient(180deg,transparent 62%,rgba(10,10,14,.55));box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.portrait .who{text-align:center}
+.portrait .who b{display:block;font-size:24px;font-weight:500;letter-spacing:-.03em}
+.portrait .who span{color:var(--muted);font-size:14px}
+.intro{display:flex;flex-direction:column;gap:20px;padding:clamp(28px,4vw,48px)}
+.tl{position:relative;display:grid;gap:16px;padding-left:28px}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--ember),var(--violet),transparent)}
+.tl-item{position:relative;padding:22px 24px;overflow:visible}
+.tl-dot{position:absolute;left:-28px;top:28px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--c,var(--ember));box-shadow:0 0 16px var(--c,var(--ember))}
+.tl-when{font:12px var(--mono);letter-spacing:.08em;color:var(--c,var(--ember))}
+.tl-item h3{margin:6px 0;font-size:20px;letter-spacing:-.02em}
+.tl-item p{color:var(--muted);font-size:15px}
+.values .glass{padding:26px}
+.values h3{font-size:19px;letter-spacing:-.02em;margin-bottom:8px}
+.values p{color:var(--muted);font-size:14.5px}
+.contact{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;padding:clamp(24px,3vw,36px)}
+.contact .mail{font-size:clamp(18px,1rem + .8vw,26px);letter-spacing:-.02em;word-break:break-all}
+@media (max-width:980px){.profile{grid-template-columns:1fr}.portrait{max-width:440px;width:100%;margin:0 auto}}
+</style>
+
+<bg a="#ff7a2f" b="#8b7bff"/>
+
+<main class="page">
+  <div class="wrap">
+
+    <header class="ch-tag" data-reveal style="margin-bottom:22px">
+      <span class="pill"><i></i>Chapter 01</span><span class="pill mono">About me</span>
+    </header>
+
+    <section class="profile" aria-labelledby="aboutTitle">
+      <div class="glass strong portrait" data-reveal>
+        <span class="kicker">Profile</span>
+        <figure class="photo"><img src="{{asset:profile.webp}}" width="560" height="700" alt="Sujay R Dhang standing in front of the I love KLE Tech sign at KLE Technological University, Hubballi" decoding="async"></figure>
+        <div class="who"><b>Sujay R Dhang</b><span>B.E. Computer Science &amp; Engineering</span></div>
+      </div>
+      <div class="glass intro" data-reveal style="--d:.12s">
+        <span class="kicker"><b>01</b>&nbsp;Hello</span>
+        <h1 class="h1 split" id="aboutTitle">I like to understand how the <span class="serif grad">whole</span> web works.</h1>
+        <p class="lead">I am Sujay R Dhang, a third-semester Computer Science and Engineering student at KLE Technological University, Hubballi. In Web Technology I learned to build the web from first principles: markup, styling and scripting in the browser, then a server and a database behind it.</p>
+        <p class="lead">My course project, the Hostel Bill Generator, is where all of it came together: a full-stack system that turns room rent, mess attendance, shared utility bills and fines into accurate monthly bills, with separate access for administrators, wardens, accountants and students.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="eduTitle">
+      <div class="sec-head">
+        <div><span class="kicker"><b>02</b>&nbsp;Education</span><h2 class="h2 split" id="eduTitle">Where I am <span class="serif grad">learning</span>.</h2></div>
+        <p class="lead" data-reveal>An engineering degree built around projects, where every course ends with something that has to work.</p>
+      </div>
+      <div class="tl" data-stagger=".1">
+        <article class="glass tl-item" style="--c:#ff7a2f"><span class="tl-dot"></span>
+          <span class="tl-when">2025 – PRESENT</span>
+          <h3>B.E. in Computer Science &amp; Engineering</h3>
+          <p>KLE Technological University, Hubballi · Semester 3 · USN 01fe25bcs441</p>
+        </article>
+        <article class="glass tl-item" style="--c:#8b7bff"><span class="tl-dot"></span>
+          <span class="tl-when">SEMESTER 3 · 2026</span>
+          <h3>Web Technology · 26ECS204</h3>
+          <p>Taught by Ms. Sweta Patil and Ms. Neha P. HTML, CSS, JavaScript, Node.js with Express, and MySQL, ending in a full-stack course project.</p>
+        </article>
+        <article class="glass tl-item" style="--c:#2dd4bf"><span class="tl-dot"></span>
+          <span class="tl-when">COURSE PROJECT</span>
+          <h3>Hostel Bill Generator</h3>
+          <p>42 REST endpoints, 12 MySQL tables and 4 user roles, built with plain HTML, CSS and JavaScript on the front end and Express on the back end.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="valTitle">
+      <div class="sec-head">
+        <div><span class="kicker"><b>03</b>&nbsp;How I work</span><h2 class="h2 split" id="valTitle">Four habits I <span class="serif grad">build</span> with.</h2></div>
+        <p class="lead" data-reveal>What I try to bring to every piece of code, learned while building the project.</p>
+      </div>
+      <div class="grid g4 values" data-stagger=".08">
+        <div class="glass tilt"><div class="ico" style="--c:#ff7a2f"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/></svg></div><h3>Fundamentals first</h3><p>No frameworks until I understand what they replace. The project uses plain JavaScript on purpose.</p></div>
+        <div class="glass tilt"><div class="ico" style="--c:#2dd4bf"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Correct by design</h3><p>Money must add up. Bill totals are calculated in one place, in the database, and payments are checked against the balance.</p></div>
+        <div class="glass tilt"><div class="ico" style="--c:#8b7bff"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div><h3>People who use it</h3><p>A warden and a student need different screens, so each role sees only what it needs.</p></div>
+        <div class="glass tilt"><div class="ico" style="--c:#ff6b9a"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></div><h3>Iterate and polish</h3><p>Ship a working version, test it at real screen sizes, then refine the details.</p></div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Contact">
+      <div class="glass strong contact" data-reveal>
+        <div><span class="kicker">Get in touch</span><p class="mail mono" id="mail" style="margin-top:10px">01fe25bcs441@kletech.ac.in</p></div>
+        <button class="btn" type="button" data-copy="mail">Copy email <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button>
+      </div>
+    </section>
+
+    <next page="html" title="Structure with <span class='serif grad'>HTML</span>"/>
+  </div>
+</main>

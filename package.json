@@ -1,0 +1,33 @@
+{
+  "name": "hostel-bill-generator",
+  "version": "1.0.0",
+  "description": "Hostel Bill Generator using Node.js, Express and MySQL",
+  "main": "app.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env app.js",
+    "setup": "node --env-file-if-exists=.env createdatabase.js && node --env-file-if-exists=.env createtables.js && node --env-file-if-exists=.env insertdata.js",
+    "dev": "npm run setup && npm start",
+    "test:ui": "mocha tests/selenium/*.test.js --timeout 90000",
+    "test:demo": "mocha tests/selenium/*.test.js --timeout 90000",
+    "test:report": "mocha tests/selenium/*.test.js --timeout 90000 --reporter mochawesome --reporter-options reportDir=tests/selenium/report,reportFilename=selenium-report,inline=true,charts=true,reportTitle=\"Hostel Bill Generator - Selenium tests\""
+  },
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "express": "^4.19.2",
+    "mysql2": "^3.26.1"
+  },
+  "devDependencies": {
+    "mocha": "^12.0.3",
+    "mochawesome": "^8.1.1",
+    "selenium-webdriver": "^4.55.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sujay-717/hostel-bill-generator"
+  },
+  "author": "Sujay R Dhang",
+  "license": "MIT"
+}

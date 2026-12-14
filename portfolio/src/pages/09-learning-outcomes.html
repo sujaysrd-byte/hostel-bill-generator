@@ -1,0 +1,99 @@
+<!--title: Learning outcomes | Sujay R Dhang-->
+<style>
+.lo{display:grid;gap:14px}
+.lo-item{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,2.4vw,28px);align-items:start;padding:clamp(22px,2.6vw,30px)}
+.lo-no{font:500 clamp(30px,2vw,40px) var(--sans);letter-spacing:-.05em;line-height:1;background:linear-gradient(180deg,var(--c),rgba(255,255,255,.12));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lo-item h3{font-size:clamp(19px,1rem + .4vw,23px);letter-spacing:-.025em;margin-bottom:8px}
+.lo-item p{color:var(--muted);font-size:15px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ba div{padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.07)}
+.ba small{display:block;font:11px var(--mono);letter-spacing:.1em;margin-bottom:6px}
+.ba .b small{color:var(--faint)}.ba .a small{color:var(--c)}
+.ba .a{border-color:color-mix(in srgb,var(--c) 35%,transparent);background:color-mix(in srgb,var(--c) 7%,transparent)}
+.ba span{font-size:14px;color:var(--text-2)}
+.journey{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding-top:34px}
+.journey::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:linear-gradient(90deg,var(--ember),var(--rose),var(--violet),var(--teal))}
+.jp{position:relative;padding:20px 18px}
+.jp-dot{position:absolute;left:20px;top:-31px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--c);box-shadow:0 0 14px var(--c)}
+.jp small{font:11.5px var(--mono);letter-spacing:.08em;color:var(--c)}
+.jp h3{margin:8px 0 6px;font-size:16.5px;letter-spacing:-.02em}
+.jp p{font-size:13.5px;color:var(--muted)}
+.jp.glass{overflow:visible}
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.skills .chip{height:38px;padding:0 16px;font-size:14px}
+@media (max-width:980px){.lo-item{grid-template-columns:56px minmax(0,1fr)}.ba{grid-column:1/-1}.journey{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:0}.journey::before,.jp-dot{display:none}}
+@media (max-width:560px){.lo-item{grid-template-columns:1fr}.ba,.journey{grid-template-columns:1fr}}
+</style>
+
+<bg a="#ff6b9a" b="#8b7bff"/>
+
+<main class="page">
+  <div class="wrap">
+
+    <section class="ch-hero" aria-labelledby="t">
+      <div class="glass strong ch-hero-main" data-reveal>
+        <div class="ch-tag"><span class="pill"><i></i>Chapter 08</span><span class="pill mono">Learning outcomes</span></div>
+        <h1 class="h1 split" id="t">What this course <span class="serif grad">changed</span>.</h1>
+        <p class="lead">Web Technology took me from writing isolated pages to designing a complete system where the browser, the server and the database work together. These are the outcomes I can now demonstrate, each backed by something real in my project.</p>
+      </div>
+      <div class="glass" data-reveal style="--d:.12s">
+        <div class="ch-big" aria-hidden="true">06</div>
+        <dl class="ch-facts" style="margin-top:18px">
+          <div><dt>Outcomes</dt><dd>6, each shown in the project</dd></div>
+          <div><dt>Course</dt><dd>Web Technology · 26ECS204</dd></div>
+          <div><dt>Evidence</dt><dd>Hostel Bill Generator</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="t2">
+      <div class="sec-head">
+        <div><span class="kicker"><b>01</b>&nbsp;Outcomes</span><h2 class="h2 split" id="t2">Before the course, and <span class="serif grad">after</span>.</h2></div>
+        <p class="lead" data-reveal>Six abilities, each with what I could do then and what I can do now.</p>
+      </div>
+      <div class="lo" data-stagger=".07">
+        <article class="glass lo-item" style="--c:#ff7a2f"><span class="lo-no">01</span><div><h3>Structure accessible web pages</h3><p>Use semantic HTML5, forms and native elements so pages work for every user and device.</p></div>
+          <div class="ba"><div class="b"><small>BEFORE</small><span>Pages built from generic divs</span></div><div class="a"><small>NOW</small><span>Landmarks, labelled forms, dialogs and ARIA labels</span></div></div></article>
+        <article class="glass lo-item" style="--c:#60a5fa"><span class="lo-no">02</span><div><h3>Design responsive interfaces with CSS</h3><p>Build consistent themes with tokens, Grid and Flexbox layouts, and motion that stays smooth.</p></div>
+          <div class="ba"><div class="b"><small>BEFORE</small><span>Fixed widths that broke on phones</span></div><div class="a"><small>NOW</small><span>Two full themes, media and container queries, print styles</span></div></div></article>
+        <article class="glass lo-item" style="--c:#f7c873"><span class="lo-no">03</span><div><h3>Program dynamic pages in JavaScript</h3><p>Manipulate the DOM, handle events, call APIs asynchronously and keep output safe.</p></div>
+          <div class="ba"><div class="b"><small>BEFORE</small><span>Small scripts and alerts</span></div><div class="a"><small>NOW</small><span>A single-page dashboard on fetch, delegation and escaping</span></div></div></article>
+        <article class="glass lo-item" style="--c:#a3e635"><span class="lo-no">04</span><div><h3>Build server-side applications</h3><p>Create REST APIs with Node.js and Express, with middleware, sessions and validation.</p></div>
+          <div class="ba"><div class="b"><small>BEFORE</small><span>No idea what happens after "Submit"</span></div><div class="a"><small>NOW</small><span>42 routes with login, roles and clear error codes</span></div></div></article>
+        <article class="glass lo-item" style="--c:#2dd4bf"><span class="lo-no">05</span><div><h3>Model and query relational data</h3><p>Design MySQL schemas with keys and constraints and write joins, subqueries and aggregates.</p></div>
+          <div class="ba"><div class="b"><small>BEFORE</small><span>Single tables and simple SELECTs</span></div><div class="a"><small>NOW</small><span>12 linked tables and one query that writes every bill</span></div></div></article>
+        <article class="glass lo-item" style="--c:#8b7bff"><span class="lo-no">06</span><div><h3>Integrate and secure a full-stack system</h3><p>Connect client, server and database end to end, and protect users, passwords and data.</p></div>
+          <div class="ba"><div class="b"><small>BEFORE</small><span>Separate exercises that never met</span></div><div class="a"><small>NOW</small><span>One working product with hashing, sessions and role checks</span></div></div></article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="t3">
+      <div class="sec-head">
+        <div><span class="kicker"><b>02</b>&nbsp;The journey</span><h2 class="h2 split" id="t3">How the project came <span class="serif grad">together</span>.</h2></div>
+        <p class="lead" data-reveal>The order I built it in, layer by layer.</p>
+      </div>
+      <div class="journey" data-stagger=".07">
+        <div class="glass jp" style="--c:#ff7a2f"><i class="jp-dot" aria-hidden="true"></i><small>PHASE 1</small><h3>Plan the data</h3><p>Listed every charge and designed the 12 tables.</p></div>
+        <div class="glass jp" style="--c:#ff6b9a"><i class="jp-dot" aria-hidden="true"></i><small>PHASE 2</small><h3>Server &amp; login</h3><p>Express routes, password hashing, sessions and roles.</p></div>
+        <div class="glass jp" style="--c:#f7c873"><i class="jp-dot" aria-hidden="true"></i><small>PHASE 3</small><h3>Billing logic</h3><p>The query that generates, corrects and finalises bills.</p></div>
+        <div class="glass jp" style="--c:#8b7bff"><i class="jp-dot" aria-hidden="true"></i><small>PHASE 4</small><h3>Dashboard</h3><p>A single-page interface for each role.</p></div>
+        <div class="glass jp" style="--c:#60a5fa"><i class="jp-dot" aria-hidden="true"></i><small>PHASE 5</small><h3>Payments &amp; dues</h3><p>Receipts, partial payments and overdue tracking.</p></div>
+        <div class="glass jp" style="--c:#2dd4bf"><i class="jp-dot" aria-hidden="true"></i><small>PHASE 6</small><h3>Polish &amp; test</h3><p>Themes, responsiveness, and testing every flow in the browser.</p></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="t4">
+      <div class="sec-head">
+        <div><span class="kicker"><b>03</b>&nbsp;Skills gained</span><h2 class="h2 split" id="t4">The toolkit I <span class="serif grad">leave</span> with.</h2></div>
+        <p class="lead" data-reveal>Technical skills and the habits that came with them.</p>
+      </div>
+      <div class="glass pad" data-reveal>
+        <div class="skills" data-stagger=".03">
+          <span class="chip" style="--c:#ff7a2f">Semantic HTML5</span><span class="chip" style="--c:#ff7a2f">Accessible forms</span><span class="chip" style="--c:#60a5fa">CSS Grid &amp; Flexbox</span><span class="chip" style="--c:#60a5fa">Responsive design</span><span class="chip" style="--c:#60a5fa">CSS animation</span><span class="chip" style="--c:#f7c873">DOM &amp; events</span><span class="chip" style="--c:#f7c873">Fetch API &amp; promises</span><span class="chip" style="--c:#f7c873">Single-page routing</span><span class="chip" style="--c:#a3e635">Node.js &amp; npm</span><span class="chip" style="--c:#a3e635">Express routing</span><span class="chip" style="--c:#a3e635">Middleware</span><span class="chip" style="--c:#8b7bff">Sessions &amp; cookies</span><span class="chip" style="--c:#8b7bff">Role-based access</span><span class="chip" style="--c:#2dd4bf">Schema design</span><span class="chip" style="--c:#2dd4bf">SQL joins &amp; aggregates</span><span class="chip" style="--c:#ff6b9a">Password hashing</span><span class="chip" style="--c:#ff6b9a">XSS &amp; SQL injection defence</span><span class="chip" style="--c:#e4e4e7">Debugging in DevTools</span><span class="chip" style="--c:#e4e4e7">Testing at real screen sizes</span>
+        </div>
+      </div>
+    </section>
+
+    <next page="conclusion" title="<span class='serif grad'>Conclusion</span>"/>
+  </div>
+</main>

@@ -1,0 +1,156 @@
+<!--title: HTML | Sujay R Dhang-->
+<style>
+.anat{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.mock{display:grid;grid-template-columns:110px 1fr;grid-template-rows:44px 1fr 40px;gap:8px;height:320px;padding:10px;border-radius:18px;background:rgba(0,0,0,.25);border:1px solid var(--edge)}
+.box{position:relative;display:flex;align-items:center;justify-content:center;border-radius:12px;border:1px dashed rgba(255,255,255,.16);background:rgba(255,255,255,.03);font:12px var(--mono);color:var(--faint);transition:background .35s var(--ease),border-color .35s,color .35s,box-shadow .35s,transform .45s var(--spring)}
+.box[data-t=header]{grid-column:1/-1}
+.box[data-t=aside]{grid-row:2/3;align-items:stretch;padding:8px}
+.box[data-t=aside] .box{flex:1}
+.box[data-t=main]{display:grid;grid-template-rows:auto 1fr;gap:8px;padding:8px;align-items:stretch}
+.box[data-t=footer]{grid-column:1/-1}
+.box .box{min-height:54px}
+.anat[data-hl] .box{opacity:.45}
+.anat[data-hl=header] .box[data-t=header],.anat[data-hl=nav] .box[data-t=nav],.anat[data-hl=main] .box[data-t=main],.anat[data-hl=section] .box[data-t=section],.anat[data-hl=aside] .box[data-t=aside],.anat[data-hl=footer] .box[data-t=footer],.anat[data-hl=dialog] .box[data-t=dialog]{opacity:1;color:#fff;border-style:solid;border-color:var(--ember);background:rgba(255,122,47,.16);box-shadow:0 0 30px -6px rgba(255,122,47,.6);transform:scale(1.02)}
+.box[data-t=dialog]{position:absolute;inset:28% 22%;background:rgba(20,22,30,.9);border-style:solid;opacity:0;pointer-events:none}
+.anat[data-hl=dialog] .box[data-t=dialog]{opacity:1}
+.mock-wrap{position:relative}
+.tags{display:grid;gap:8px}
+.tags button{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:12px;width:100%;padding:12px 14px;text-align:left;border-radius:14px;border:1px solid var(--edge);background:rgba(255,255,255,.03);color:var(--text-2);font:14px var(--sans);cursor:pointer;transition:background .3s,border-color .3s}
+.tags button code{font:13px var(--mono);color:var(--ember-2)}
+.tags button:hover,.tags button:focus-visible,.tags button[aria-pressed=true]{background:rgba(255,255,255,.08);border-color:var(--edge-2)}
+@media (max-width:980px){.anat{grid-template-columns:1fr}.mock{height:260px}}
+</style>
+
+<bg a="#ff7a2f" b="#ff6b9a"/>
+
+<main class="page">
+  <div class="wrap">
+
+    <section class="ch-hero" aria-labelledby="t">
+      <div class="glass strong ch-hero-main" data-reveal>
+        <div class="ch-tag"><span class="pill"><i></i>Chapter 02</span><span class="pill mono">HTML5</span></div>
+        <h1 class="h1 split" id="t">Structure that <span class="serif grad">means</span> something.</h1>
+        <p class="lead">HTML is the skeleton of every page. I learned that good markup is not just tags that look right; it describes what each part is, so browsers, search engines and screen readers all understand the page.</p>
+      </div>
+      <div class="glass" data-reveal style="--d:.12s">
+        <div class="ch-big" aria-hidden="true">&lt;/&gt;</div>
+        <dl class="ch-facts" style="margin-top:18px">
+          <div><dt>Used in</dt><dd>5 pages of the project</dd></div>
+          <div><dt>Key idea</dt><dd>Semantics over divs</dd></div>
+          <div><dt>Standard</dt><dd>HTML Living Standard</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="t2">
+      <div class="sec-head">
+        <div><span class="kicker"><b>01</b>&nbsp;What I learned</span><h2 class="h2 split" id="t2">Six ideas that changed how I <span class="serif grad">write</span> markup.</h2></div>
+        <p class="lead" data-reveal>Each one shows up in the Hostel Bill Generator's pages.</p>
+      </div>
+      <div class="grid learn" data-stagger=".07">
+        <div class="glass tilt" style="--c:#ff7a2f"><span class="k">SEMANTICS</span><h3>Landmark elements</h3><p><code>header</code>, <code>nav</code>, <code>main</code>, <code>aside</code> and <code>footer</code> give the app shell a structure assistive technology can jump between.</p></div>
+        <div class="glass tilt" style="--c:#ff6b9a"><span class="k">FORMS</span><h3>Labelled inputs</h3><p>Every input has a matching <code>label</code>, the right <code>type</code> and <code>autocomplete</code>, so validation and password managers work for free.</p></div>
+        <div class="glass tilt" style="--c:#8b7bff"><span class="k">NATIVE UI</span><h3>The dialog element</h3><p>The confirm-payment window and photo viewer use <code>&lt;dialog&gt;</code>, which handles focus and the Esc key natively.</p></div>
+        <div class="glass tilt" style="--c:#2dd4bf"><span class="k">ACCESSIBILITY</span><h3>ARIA where needed</h3><p><code>aria-label</code> on icon-only buttons, <code>aria-hidden</code> on decorative SVGs, real <code>button</code> elements for actions.</p></div>
+        <div class="glass tilt" style="--c:#60a5fa"><span class="k">TABLES</span><h3>Data in tables</h3><p>Bills, payments and dues are tabular data, so they use <code>table</code>, <code>thead</code> and <code>th</code>, not a grid of divs.</p></div>
+        <div class="glass tilt" style="--c:#f7c873"><span class="k">PERFORMANCE</span><h3>Media hints</h3><p>Gallery photos use <code>loading="lazy"</code> and the entrance photo <code>fetchpriority="high"</code> so the first view loads fast.</p></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="t3">
+      <div class="sec-head">
+        <div><span class="kicker"><b>02</b>&nbsp;Interactive</span><h2 class="h2 split" id="t3">Anatomy of the app <span class="serif grad">shell</span>.</h2></div>
+        <p class="lead" data-reveal>Hover or tap an element to see where it lives in the dashboard layout of my project.</p>
+      </div>
+      <div class="glass demo anat" id="anat" data-reveal>
+        <div class="mock-wrap">
+          <div class="mock" aria-hidden="true">
+            <div class="box" data-t="header">header · page bar</div>
+            <div class="box" data-t="aside"><div class="box" data-t="nav">nav</div></div>
+            <div class="box" data-t="main"><span>main</span><div class="box" data-t="section">table · bills</div></div>
+            <div class="box" data-t="footer">footer</div>
+          </div>
+          <div class="box" data-t="dialog" aria-hidden="true">dialog · confirm payment</div>
+        </div>
+        <div class="tags" role="group" aria-label="HTML elements">
+          <button type="button" data-k="header"><code>&lt;header&gt;</code>Page title, date and signed-in user</button>
+          <button type="button" data-k="aside"><code>&lt;aside&gt;</code>Sidebar with the role's sections</button>
+          <button type="button" data-k="nav"><code>&lt;nav&gt;</code>Section links, filtered by role</button>
+          <button type="button" data-k="main"><code>&lt;main&gt;</code>The current view, swapped by JavaScript</button>
+          <button type="button" data-k="section"><code>&lt;table&gt;</code>Bills, payments and dues data</button>
+          <button type="button" data-k="dialog"><code>&lt;dialog&gt;</code>Confirm-payment window</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="t4">
+      <div class="sec-head">
+        <div><span class="kicker"><b>03</b>&nbsp;From the project</span><h2 class="h2 split" id="t4">Real markup, straight from <span class="serif grad">my code</span>.</h2></div>
+        <p class="lead" data-reveal>Short excerpts from the Hostel Bill Generator's HTML files.</p>
+      </div>
+      <div class="split-row">
+        <div class="glass pad prose" data-reveal>
+          <h3 class="h3">An accessible login form</h3>
+          <p>Each field pairs a <b>label</b> with its input through <b>for</b> and <b>id</b>. The <b>type="email"</b> gives free validation and the right phone keyboard, and <b>autocomplete</b> lets password managers fill it in.</p>
+          <p>The empty <b>#msg</b> element shows server errors right where the user is looking.</p>
+        </div>
+<win file="public/login.html" lang="html">
+&lt;form id="loginForm"&gt;
+  &lt;div class="row"&gt;
+    &lt;label for="email"&gt;Email&lt;/label&gt;
+    &lt;input id="email" name="email" type="email"
+           required autocomplete="username"&gt;
+  &lt;/div&gt;
+  &lt;div class="row"&gt;
+    &lt;label for="password"&gt;Password&lt;/label&gt;
+    &lt;input id="password" name="password" type="password"
+           required autocomplete="current-password"&gt;
+  &lt;/div&gt;
+  &lt;div id="msg" class="msg"&gt;&lt;/div&gt;
+  &lt;button class="btn" type="submit"&gt;Log in&lt;/button&gt;
+&lt;/form&gt;
+</win>
+      </div>
+      <div class="split-row rev section" style="margin-top:20px">
+<win file="public/app.html" lang="html">
+&lt;aside class="sidebar" id="sidebar"&gt;
+  &lt;nav id="nav" aria-label="Sections"&gt;&lt;/nav&gt;
+&lt;/aside&gt;
+&lt;div class="content"&gt;
+  &lt;header class="pagebar"&gt; ... &lt;/header&gt;
+  &lt;main id="main"&gt;&lt;p class="empty"&gt;Loading...&lt;/p&gt;&lt;/main&gt;
+&lt;/div&gt;
+
+&lt;!-- index.html: the photo viewer --&gt;
+&lt;dialog class="g-lightbox" id="galleryBox" aria-label="Photo viewer"&gt;
+  &lt;figure&gt;
+    &lt;img id="gbImg" src="" alt=""&gt;
+    &lt;figcaption&gt;&lt;b id="gbTitle"&gt;&lt;/b&gt;&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;button type="button" id="gbPrev" aria-label="Previous photo"&gt;...&lt;/button&gt;
+&lt;/dialog&gt;
+</win>
+        <div class="glass pad prose" data-reveal>
+          <h3 class="h3">One shell, many views</h3>
+          <p>The dashboard is a single page. The <b>aside</b> and <b>header</b> stay in place, while JavaScript swaps the content of <b>main</b> for each section: students, bills, payments, dues and reports.</p>
+          <p>Icon-only buttons carry an <b>aria-label</b>, so a screen reader announces "Previous photo" instead of nothing.</p>
+        </div>
+      </div>
+    </section>
+
+    <next page="css" title="Style with <span class='serif grad'>CSS</span>"/>
+  </div>
+</main>
+<script>
+(function () {
+  var anat = document.getElementById('anat');
+  var btns = anat.querySelectorAll('[data-k]');
+  function set(k) { if (k) anat.setAttribute('data-hl', k); else anat.removeAttribute('data-hl'); btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-k') === k)); }); }
+  btns.forEach(function (b) {
+    b.addEventListener('mouseenter', function () { set(b.getAttribute('data-k')); });
+    b.addEventListener('focus', function () { set(b.getAttribute('data-k')); });
+    b.addEventListener('click', function () { set(anat.getAttribute('data-hl') === b.getAttribute('data-k') ? null : b.getAttribute('data-k')); });
+  });
+  anat.querySelector('.tags').addEventListener('mouseleave', function () { set(null); });
+})();
+</script>

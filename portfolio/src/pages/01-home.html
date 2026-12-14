@@ -1,0 +1,135 @@
+<!--title: Home | Sujay R Dhang-->
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:stretch}
+.hero-copy{display:flex;flex-direction:column;gap:26px;padding:clamp(28px,4vw,56px)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:8px}
+.idcard{display:flex;flex-direction:column;padding:clamp(24px,3vw,34px)}
+.id-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mono-av{display:grid;place-items:center;width:64px;height:64px;border-radius:20px;font:500 24px var(--sans);letter-spacing:-.04em;color:#14080a;background:linear-gradient(140deg,#ffd2b0,var(--ember) 55%,var(--rose));box-shadow:0 16px 34px -14px rgba(255,122,47,.9),inset 0 1px 0 rgba(255,255,255,.6)}
+.chipnum{font:12px var(--mono);color:var(--faint);letter-spacing:.08em}
+.id-name{margin-top:26px;font-size:28px;letter-spacing:-.04em;font-weight:500;line-height:1.1}
+.id-rows{margin:22px 0 0}
+.id-rows div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid rgba(255,255,255,.07);font-size:14px}
+.id-rows dt{color:var(--faint);font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding-top:2px;flex:none}
+.id-rows dd{margin:0;color:var(--text);text-align:right}
+.id-foot{margin-top:auto;padding-top:20px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.barcode{flex:1;height:26px;opacity:.5;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 4px,#fff 4px 5px,transparent 5px 9px,#fff 9px 12px,transparent 12px 14px)}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{padding:26px 24px}
+.stat .num{display:flex;align-items:baseline;gap:2px}
+.stat .num small{font-size:.45em;color:var(--ember);letter-spacing:0}
+.stat p{margin-top:12px;color:var(--muted);font-size:14px}
+.tech{margin-top:clamp(36px,5vw,56px)}
+.tech .chip{height:40px;padding:0 18px;font-size:14px}
+.chapters{grid-template-columns:repeat(6,minmax(0,1fr))}
+.ch{grid-column:span 2;display:flex;flex-direction:column;min-height:200px;padding:26px;color:inherit}
+.ch.big{grid-column:span 3;min-height:250px}
+.ch.wide{grid-column:1/-1;min-height:170px}
+.ch-no{font:12.5px var(--mono);color:var(--faint);letter-spacing:.08em}
+.ch h3{margin-top:auto;font-size:clamp(22px,1rem + .9vw,30px);letter-spacing:-.035em}
+.ch p{margin-top:8px;color:var(--muted);font-size:14.5px}
+.ch .go{position:absolute;top:22px;right:22px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--edge);color:var(--text-2);transition:transform .5s var(--spring),background .3s,color .3s}
+.ch .go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ch:hover .go{transform:rotate(-45deg);background:var(--ember);color:#14080a;border-color:transparent}
+.ch .glow{position:absolute;right:-60px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:var(--c);filter:blur(60px);opacity:.28;transition:opacity .5s;z-index:-1}
+.ch:hover .glow{opacity:.5}
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chapters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ch,.ch.big{grid-column:span 1;min-height:170px}
+  .ch.wide{grid-column:1/-1}
+}
+@media (max-width:560px){.chapters{grid-template-columns:1fr}.stat{padding:22px 20px}.id-rows div{flex-direction:column;gap:4px}.id-rows dd{text-align:left}}
+</style>
+
+<div class="bg" aria-hidden="true">
+  <span class="orb" style="--c:#ff7a2f;--s:620px;--o:.42;top:-220px;left:-160px"></span>
+  <span class="orb" style="--c:#8b7bff;--s:560px;--o:.38;top:120px;right:-200px;--t:32s"></span>
+  <span class="orb" style="--c:#2dd4bf;--s:460px;--o:.22;top:1100px;left:10%;--t:30s"></span>
+  <span class="orb" style="--c:#ff6b9a;--s:520px;--o:.24;bottom:-180px;right:6%;--t:28s"></span>
+</div>
+
+<main class="page">
+  <div class="wrap">
+
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="glass strong hero-copy" data-reveal>
+        <div class="hero-meta">
+          <span class="pill"><i></i>Web Technology portfolio</span>
+          <span class="pill mono">26ECS204</span>
+        </div>
+        <h1 class="display split" id="heroTitle">Sujay R <span class="grad">Dhang</span></h1>
+        <p class="lead">A computer science student who builds for the web from the ground up: semantic HTML, hand-written CSS, plain JavaScript, a Node and Express server and a MySQL database. This portfolio walks through what I learned and the full-stack system I built with it.</p>
+        <div class="hero-cta">
+          <a class="btn" data-page="project" href="#">See the project
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn ghost" data-page="about-me" href="#">About me</a>
+        </div>
+      </div>
+
+      <aside class="glass idcard tilt" data-reveal style="--d:.15s" aria-label="Student details">
+        <div class="id-top">
+          <span class="mono-av" aria-hidden="true">SD</span>
+          <span class="chipnum">STUDENT · 2026</span>
+        </div>
+        <p class="id-name">Sujay R Dhang</p>
+        <dl class="id-rows">
+          <div><dt>USN</dt><dd class="mono">01fe25bcs441</dd></div>
+          <div><dt>Branch</dt><dd>Computer Science &amp; Engg.</dd></div>
+          <div><dt>Semester</dt><dd>3</dd></div>
+          <div><dt>College</dt><dd>KLE Technological University, Hubballi</dd></div>
+          <div><dt>Course</dt><dd>Web Technology · 26ECS204</dd></div>
+          <div><dt>Faculty</dt><dd>Ms. Sweta Patil &amp; Ms. Neha P</dd></div>
+        </dl>
+        <div class="id-foot"><span class="barcode" aria-hidden="true"></span><span class="mono">KLE TECH</span></div>
+      </aside>
+    </section>
+
+    <section aria-labelledby="numTitle" style="margin-top:clamp(20px,2.4vw,28px)">
+      <h2 class="kicker" id="numTitle" style="margin-bottom:18px"><b>01</b>&nbsp;The flagship project in numbers</h2>
+      <div class="grid stats" data-stagger=".08">
+        <div class="glass stat"><div class="num"><span data-count="42">42</span></div><p>REST API routes in Express</p></div>
+        <div class="glass stat"><div class="num"><span data-count="12">12</span></div><p>Relational MySQL tables</p></div>
+        <div class="glass stat"><div class="num"><span data-count="4">4</span></div><p>User roles, each with its own permissions</p></div>
+        <div class="glass stat"><div class="num"><span data-count="4.9">4.9</span><small>k</small></div><p>Lines of hand-written code</p></div>
+      </div>
+    </section>
+
+    <div class="tech marquee" aria-label="Technologies used">
+      <div class="marquee-track">
+        <span class="chip" style="--c:#ff7a2f">HTML5</span><span class="chip" style="--c:#60a5fa">CSS3</span><span class="chip" style="--c:#f7c873">JavaScript</span><span class="chip" style="--c:#a3e635">Node.js</span><span class="chip" style="--c:#e4e4e7">Express 4</span><span class="chip" style="--c:#2dd4bf">MySQL</span><span class="chip" style="--c:#8b7bff">REST APIs</span><span class="chip" style="--c:#ff6b9a">Fetch API</span><span class="chip" style="--c:#60a5fa">Responsive design</span><span class="chip" style="--c:#ff7a2f">Role-based access</span><span class="chip" style="--c:#a3e635">PBKDF2 hashing</span><span class="chip" style="--c:#2dd4bf">Sessions &amp; cookies</span>
+        <span class="chip" style="--c:#ff7a2f" aria-hidden="true">HTML5</span><span class="chip" style="--c:#60a5fa" aria-hidden="true">CSS3</span><span class="chip" style="--c:#f7c873" aria-hidden="true">JavaScript</span><span class="chip" style="--c:#a3e635" aria-hidden="true">Node.js</span><span class="chip" style="--c:#e4e4e7" aria-hidden="true">Express 4</span><span class="chip" style="--c:#2dd4bf" aria-hidden="true">MySQL</span><span class="chip" style="--c:#8b7bff" aria-hidden="true">REST APIs</span><span class="chip" style="--c:#ff6b9a" aria-hidden="true">Fetch API</span><span class="chip" style="--c:#60a5fa" aria-hidden="true">Responsive design</span><span class="chip" style="--c:#ff7a2f" aria-hidden="true">Role-based access</span><span class="chip" style="--c:#a3e635" aria-hidden="true">PBKDF2 hashing</span><span class="chip" style="--c:#2dd4bf" aria-hidden="true">Sessions &amp; cookies</span>
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="chTitle">
+      <div class="sec-head">
+        <div>
+          <span class="kicker"><b>02</b>&nbsp;Inside this portfolio</span>
+          <h2 class="h2 split" id="chTitle">Nine chapters, from <span class="serif grad">markup</span> to a working system.</h2>
+        </div>
+        <p class="lead" data-reveal>Each chapter covers one layer of the web stack, shows real code from my project, and ends with what it taught me.</p>
+      </div>
+
+      <nav class="grid chapters" data-stagger=".06" aria-label="Portfolio chapters">
+        <a class="glass ch big" data-page="about-me" href="#" style="--c:#ff7a2f"><span class="glow"></span><span class="ch-no">CH 01</span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>About me</h3><p>Who I am, my education and what drives me.</p></a>
+        <a class="glass ch big" data-page="project" href="#" style="--c:#8b7bff"><span class="glow"></span><span class="ch-no">CH 07 · FLAGSHIP</span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>Hostel Bill Generator</h3><p>The full-stack billing system: design, database, roles and workflow.</p></a>
+        <a class="glass ch" data-page="html" href="#" style="--c:#ff7a2f"><span class="glow"></span><span class="ch-no">CH 02</span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>HTML</h3><p>Structure, semantics and accessible forms.</p></a>
+        <a class="glass ch" data-page="css" href="#" style="--c:#60a5fa"><span class="glow"></span><span class="ch-no">CH 03</span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>CSS</h3><p>Layout, design tokens, motion and responsive design.</p></a>
+        <a class="glass ch" data-page="javascript" href="#" style="--c:#f7c873"><span class="glow"></span><span class="ch-no">CH 04</span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>JavaScript</h3><p>The DOM, events, fetch and live interfaces.</p></a>
+        <a class="glass ch" data-page="node-express" href="#" style="--c:#a3e635"><span class="glow"></span><span class="ch-no">CH 05</span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>Node &amp; Express</h3><p>Servers, routing, middleware and REST.</p></a>
+        <a class="glass ch" data-page="mysql" href="#" style="--c:#2dd4bf"><span class="glow"></span><span class="ch-no">CH 06</span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>MySQL</h3><p>Schema design, keys and the queries behind billing.</p></a>
+        <a class="glass ch" data-page="learning-outcomes" href="#" style="--c:#ff6b9a"><span class="glow"></span><span class="ch-no">CH 08</span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>Learning outcomes</h3><p>What the course changed in how I build.</p></a>
+        <a class="glass ch wide" data-page="conclusion" href="#" style="--c:#8b7bff"><span class="glow"></span><span class="ch-no">CH 09</span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>Conclusion</h3><p>Reflections, thanks and what comes next.</p></a>
+      </nav>
+    </section>
+
+    <a class="next" data-page="about-me" href="#" aria-label="Next chapter: About me">
+      <div><span class="kicker">Next chapter</span><p class="h2">About <span class="serif grad">me</span></p></div>
+      <span class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <footer class="foot"><span>Sujay R Dhang · 01fe25bcs441 · KLE Technological University</span><span>Web Technology · 26ECS204</span></footer>
+  </div>
+</main>
