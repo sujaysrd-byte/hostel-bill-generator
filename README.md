@@ -113,7 +113,7 @@ hostel-bill-generator/
 **Requirements:** Node.js 20 or newer, a MySQL server (WAMP, XAMPP or MySQL Community), and Google Chrome for the tests.
 
 ```bash
-git clone https://github.com/Sujay-717/hostel-bill-generator.git
+git clone https://github.com/sujaysrd-byte/hostel-bill-generator.git
 cd hostel-bill-generator
 npm install
 cp .env.example .env      # then put your MySQL password in DB_PASSWORD
