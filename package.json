@@ -9,7 +9,8 @@
     "dev": "npm run setup && npm start",
     "test:ui": "mocha tests/selenium/*.test.js --timeout 90000",
     "test:demo": "mocha tests/selenium/*.test.js --timeout 90000",
-    "test:report": "mocha tests/selenium/*.test.js --timeout 90000 --reporter mochawesome --reporter-options reportDir=tests/selenium/report,reportFilename=selenium-report,inline=true,charts=true,reportTitle=\"Hostel Bill Generator - Selenium tests\""
+    "test:report": "mocha tests/selenium/*.test.js --timeout 90000 --reporter mochawesome --reporter-options reportDir=tests/selenium/report,reportFilename=selenium-report,inline=true,charts=true,reportTitle=\"Hostel Bill Generator - Selenium tests\"",
+    "db:connect": "node scripts/connect-cloud-db.js"
   },
   "dependencies": {
     "body-parser": "^1.20.2",

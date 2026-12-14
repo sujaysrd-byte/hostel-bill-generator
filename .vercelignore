@@ -4,3 +4,7 @@ images/
 sample.mp4
 .claude/
 HOW-TO-RUN.txt
+.env
+.env.*
+!.env.example
+.vercel/

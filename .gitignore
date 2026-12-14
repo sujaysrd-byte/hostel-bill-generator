@@ -22,3 +22,7 @@ sample.mp4
 .DS_Store
 Thumbs.db
 .vscode/
+
+.vercel
+.env*
+!.env.example
