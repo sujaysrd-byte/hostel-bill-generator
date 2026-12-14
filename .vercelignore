@@ -1,7 +1,7 @@
 tests/
 portfolio/
-images/
-sample.mp4
+/images/
+/sample.mp4
 .claude/
 HOW-TO-RUN.txt
 .env

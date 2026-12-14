@@ -15,8 +15,8 @@ tests/selenium/screenshots/
 tests/selenium/report/
 
 # Raw design references (the site uses the optimised copies in public/images)
-images/
-sample.mp4
+/images/
+/sample.mp4
 
 # OS / editor
 .DS_Store
