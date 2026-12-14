@@ -4,6 +4,9 @@
 .p-hero .top{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
 .p-hero .h1{max-width:16ch}
 .p-hero .lead{margin-top:22px}
+.p-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:28px}
+.p-cta .note{flex-basis:100%;margin:4px 0 0;font:400 13.5px var(--sans);color:var(--muted,rgba(255,255,255,.62))}
+.p-cta .note code{font-family:var(--mono,monospace);color:var(--text)}
 .p-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(28px,4vw,44px);border-top:1px solid var(--edge)}
 .p-stats div{padding:22px 18px 0 0}
 .p-stats div+div{padding-left:18px;border-left:1px solid rgba(255,255,255,.07)}
@@ -67,6 +70,11 @@
       <div class="top"><span class="pill"><i></i>Chapter 07 · Flagship project</span><span class="pill mono">Full stack</span><span class="pill mono">Course project · 26ECS204</span></div>
       <h1 class="display split" id="t">Hostel Bill <span class="grad">Generator</span></h1>
       <p class="lead">A full-stack web application that produces each hostel resident's monthly bill from room rent, mess attendance, shared electricity and water bills, maintenance and fines; then tracks payments, receipts and overdue dues, with a separate workspace for every role.</p>
+      <div class="p-cta">
+        <a class="btn" href="https://hostel-bill-generator.vercel.app" target="_blank" rel="noopener noreferrer">Open the live website <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="btn ghost" href="https://github.com/sujaysrd-byte/hostel-bill-generator" target="_blank" rel="noopener noreferrer">View the source on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <p class="note">Try it with a demo account: <code>admin@hostel.test</code> or <code>student1@hostel.test</code>, password <code>Password@123</code>.</p>
+      </div>
       <div class="p-stats" data-stagger=".08">
         <div><div class="num"><span data-count="42">42</span></div><p>REST API routes</p></div>
         <div><div class="num"><span data-count="12">12</span></div><p>MySQL tables</p></div>

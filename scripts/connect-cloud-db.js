@@ -40,7 +40,7 @@ function sendToVercel(settings) {
     }
     console.log('\nSaving the settings in your Vercel project...');
     Object.keys(settings).forEach(function(key) {
-        var result = childProcess.spawnSync('npx', ['--yes', 'vercel', 'env', 'add', key, 'production', '--force'],
+        var result = childProcess.spawnSync('npx --yes vercel env add ' + key + ' production --force',
             {cwd: ROOT, input: settings[key], shell: true, encoding: 'utf8'});
         console.log((result.status === 0 ? '  saved   ' : '  FAILED  ') + key);
     });
@@ -59,6 +59,6 @@ rl.question('Paste the connection link (it starts with mysql://) and press Enter
     console.log('\nSaved. .env now points at ' + settings.DB_HOST + ' (password hidden).');
     sendToVercel(settings);
     console.log('\nCreating the tables and demo data in the cloud database...');
-    var setup = childProcess.spawnSync('npm', ['run', 'setup'], {cwd: ROOT, stdio: 'inherit', shell: true});
+    var setup = childProcess.spawnSync('npm run setup', {cwd: ROOT, stdio: 'inherit', shell: true});
     console.log(setup.status === 0 ? '\nAll done. You can close this window.' : '\nSetup failed - see the message above.');
 });

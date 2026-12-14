@@ -31,6 +31,8 @@ Hostel billing is repetitive, error-prone arithmetic: mess charges depend on the
 
 **https://hostel-bill-generator.vercel.app**
 
+The live deployment passes all 14 Selenium UI tests.
+
 Demo accounts (all use the password `Password@123`). These are sample accounts with sample data, for demonstration only:
 
 | Role | Email |
@@ -39,6 +41,14 @@ Demo accounts (all use the password `Password@123`). These are sample accounts w
 | Warden | `warden@hostel.test` |
 | Accountant | `accounts@hostel.test` |
 | Student | `student1@hostel.test` … `student8@hostel.test` |
+
+## Screenshots
+
+| Admin dashboard | Student view |
+|---|---|
+| ![Admin dashboard](docs/screenshots/admin-dashboard.png) | ![Student dashboard](docs/screenshots/student-dashboard.png) |
+
+*Captured automatically by the Selenium test suite.*
 
 ## Features
 
@@ -155,12 +165,12 @@ ChromeDriver is downloaded automatically by Selenium Manager; no manual driver s
 
 ## Deployment
 
-The app deploys to Vercel with zero configuration: `app.js` exports the Express app, which Vercel runs as a function, and `public/` is served from Vercel's CDN.
+Production runs on **Vercel** with a **TiDB Cloud Starter** database (free, MySQL-compatible, TLS). `app.js` exports the Express app, which Vercel runs as a function; `public/` is served from Vercel's CDN.
 
-1. Create a MySQL-compatible cloud database (for example a free **TiDB Cloud Serverless** cluster).
-2. Put its details in `.env` and run `npm run setup` once to create the tables and demo data.
-3. In the Vercel project, add `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` and `DB_SSL=true` as environment variables.
-4. Import the GitHub repository into Vercel (or run `vercel --prod`). Every push to `main` redeploys.
+1. Create a free TiDB Cloud Starter resource, open **Connect**, click **Generate Password** and copy the `mysql://` link.
+2. Run `npm run db:connect` and paste the link. The helper writes the `DB_*` settings to `.env`, stores the same values as Production environment variables in the linked Vercel project, and runs `npm run setup` to create the tables and demo data.
+3. Deploy with `vercel deploy --prod`.
+4. Verify the live site with the Selenium suite: `$env:BASE_URL = "https://hostel-bill-generator.vercel.app"; npm run test:report`.
 
 ## Author
 
