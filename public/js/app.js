@@ -392,6 +392,7 @@ function route() {
     $('sidebar').classList.remove('open');
     main.onclick = null; main.oninput = null;
     main.innerHTML = '<p class="empty">Loading...</p>';
+    pageNumber++;
     var result = VIEWS[name]();
     if(result && result.catch) result.catch(fail);
 }
