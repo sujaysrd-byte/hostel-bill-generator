@@ -159,7 +159,7 @@ app.post('/api/auth/login', route('public', async function(req, res, db) {
     if(!user || !checkPassword(String(req.body.password || ''), user.password_hash)) throw fail(401, 'Incorrect email or password');
     var token = crypto.randomBytes(24).toString('hex');
     await db.collection('sessions').insertOne({token: token, user_id: user.user_id, created_at: new Date(), expires_at: new Date(Date.now() + SESSION_HOURS * 3600000)});
-    res.setHeader('Set-Cookie', 'sid=' + token + '; Path=/; HttpOnly; SameSite=Lax' + (process.env.VERCEL ? '; Secure' : ''));
+    res.setHeader('Set-Cookie', 'sid=' + token + '; Path=/; HttpOnly; SameSite=Lax' + (req.headers['x-forwarded-proto'] == 'https' ? '; Secure' : ''));
     res.json({user:publicUser(user)});
 }));
 app.post('/api/auth/logout', route('public', async function(req, res, db) {
