@@ -1,26 +1,24 @@
-HOSTEL BILL GENERATOR - CLASSROOM STYLE MYSQL PROJECT
+HOSTEL BILL GENERATOR - CLASSROOM STYLE MONGODB PROJECT
 
 DATABASE NAME: hostelbill
-DATABASE DRIVER: mysql2 (connection settings in db.js; see README.md for full instructions)
+DATABASE: MongoDB Atlas, driver: mongodb (connection in db.js; see README.md for full instructions)
 
-IMPORTANT: SQL statements are written inside JavaScript files only. There are no .sql files.
+The database runs in the cloud, so WAMP is NOT needed.
 
 FILES
-1. createdatabase.js - creates the hostelbill database
-2. createtables.js - creates all MySQL tables (users, sessions, blocks, rooms, students, rates, mess_attendance, room_charges, fines, bills, bill_changes, payments)
+1. db.js - connects to MongoDB; billing.js - calculates the bills
+2. createcollections.js - creates all 12 collections with unique indexes and validation rules (users, sessions, blocks, rooms, students, rates, mess_attendance, room_charges, fines, bills, bill_changes, payments)
 3. insertdata.js - inserts demo users, blocks, rooms, rates, 8 students, and September to November 2026 mess attendance and room charges, plus finalised September and October bills with sample payments
 4. app.js - main Express application; all app.get/app.post/app.put/app.patch/app.delete routes are in this file
 5. public/ - website pages (index, login, register, app dashboard, bill/receipt), CSS and browser JavaScript
 
 RUN
-1. Start WAMP and make sure MySQL is running.
+1. Make sure you are connected to the internet (the database is online).
 2. Open PowerShell in this project folder.
 3. Run:
    npm install
-   node createdatabase.js
-   node createtables.js
-   node insertdata.js
-   node app.js
+   npm run db:connect     (first time only: paste the MongoDB Atlas link)
+   npm start
 4. Open http://localhost:3000
 
 DEMO LOGINS (password for all: Password@123)
@@ -63,15 +61,14 @@ FR-04         blocks, rooms, room types, capacity, rent                 (app.js:
 FR-05         admin rates: mess rate, maintenance, due days, fine rules (app.js: /api/rates)
 FR-06         daily mess attendance                                     (app.js: /api/attendance)
 FR-07         monthly electricity, water and other charges per room     (app.js: /api/charges)
-FR-08         automatic monthly bill calculation                        (app.js: POST /api/bills/generate)
-FR-09         preview, correct and finalise with change log             (app.js: PUT /api/bills/:id, bill_changes table)
+FR-08         automatic monthly bill calculation                        (billing.js, POST /api/bills/generate)
+FR-09         preview, correct and finalise with change log             (app.js: PUT /api/bills/:id, bill_changes collection)
 FR-10         itemised bill and PDF                                     (public/bill.html, bill.js)
 FR-11         student views bills and payment history                   (public/app.html, student menu)
 FR-12         full or partial payments and receipts                     (app.js: /api/payments)
 FR-13         pending dues and overdue flags                            (app.js: /api/dues)
 FR-14         collection and defaulter reports with Excel export        (app.js: /api/reports/*)
 
-If your database already has incompatible old table definitions, back up any important data before dropping/recreating the hostelbill database.
-Running insertdata.js a second time is safe: it checks whether the September 2026 bills already exist before inserting the sample history.
+Running npm run setup a second time is safe: it checks whether the September 2026 bills already exist before inserting the sample history.
 
 npx serve -l 3000 public

@@ -1,21 +1,21 @@
 {
   "name": "hostel-bill-generator",
   "version": "1.0.0",
-  "description": "Hostel Bill Generator using Node.js, Express and MySQL",
+  "description": "Hostel Bill Generator using Node.js, Express and MongoDB",
   "main": "app.js",
   "scripts": {
     "start": "node --env-file-if-exists=.env app.js",
-    "setup": "node --env-file-if-exists=.env createdatabase.js && node --env-file-if-exists=.env createtables.js && node --env-file-if-exists=.env insertdata.js",
+    "setup": "node --env-file-if-exists=.env createcollections.js && node --env-file-if-exists=.env insertdata.js",
     "dev": "npm run setup && npm start",
     "test:ui": "mocha tests/selenium/*.test.js --timeout 90000",
     "test:demo": "mocha tests/selenium/*.test.js --timeout 90000",
     "test:report": "mocha tests/selenium/*.test.js --timeout 90000 --reporter mochawesome --reporter-options reportDir=tests/selenium/report,reportFilename=selenium-report,inline=true,charts=true,reportTitle=\"Hostel Bill Generator - Selenium tests\"",
-    "db:connect": "node scripts/connect-cloud-db.js"
+    "db:connect": "node scripts/connect-mongodb.js"
   },
   "dependencies": {
     "body-parser": "^1.20.2",
     "express": "^4.19.2",
-    "mysql2": "^3.26.1"
+    "mongodb": "^7.10.0"
   },
   "devDependencies": {
     "mocha": "^12.0.3",

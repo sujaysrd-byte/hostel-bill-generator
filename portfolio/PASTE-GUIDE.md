@@ -18,7 +18,7 @@ Each page of the portfolio is one self-contained file in `portfolio/dist/`.
 | 4 | CSS | 3420 | `Get-Content -Raw "D:\Virtual Studio Code\HTML-CSS\WT\hostel-bill-generator\portfolio\dist\04-css.html" \| Set-Clipboard` |
 | 5 | JavaScript | 3290 | `Get-Content -Raw "D:\Virtual Studio Code\HTML-CSS\WT\hostel-bill-generator\portfolio\dist\05-javascript.html" \| Set-Clipboard` |
 | 6 | Node Express | 4090 | `Get-Content -Raw "D:\Virtual Studio Code\HTML-CSS\WT\hostel-bill-generator\portfolio\dist\06-node-express.html" \| Set-Clipboard` |
-| 7 | MySQL | 3550 | `Get-Content -Raw "D:\Virtual Studio Code\HTML-CSS\WT\hostel-bill-generator\portfolio\dist\07-mysql.html" \| Set-Clipboard` |
+| 7 | MongoDB | 3550 | `Get-Content -Raw "D:\Virtual Studio Code\HTML-CSS\WT\hostel-bill-generator\portfolio\dist\07-mongodb.html" \| Set-Clipboard` |
 | 8 | Project | 6850 | `Get-Content -Raw "D:\Virtual Studio Code\HTML-CSS\WT\hostel-bill-generator\portfolio\dist\08-project.html" \| Set-Clipboard` |
 | 9 | Learning outcomes | 3350 | `Get-Content -Raw "D:\Virtual Studio Code\HTML-CSS\WT\hostel-bill-generator\portfolio\dist\09-learning-outcomes.html" \| Set-Clipboard` |
 | 10 | Conclusion | 2500 | `Get-Content -Raw "D:\Virtual Studio Code\HTML-CSS\WT\hostel-bill-generator\portfolio\dist\10-conclusion.html" \| Set-Clipboard` |
@@ -33,7 +33,7 @@ The chapter cards and "Next chapter" buttons stay inactive until your site addre
 2. Put it in `SITE_URL` near the top of `portfolio/build.js`.
 3. Run `node portfolio/build.js` from the project folder, then paste the pages again.
 
-Page web addresses must match: `home`, `about-me`, `html`, `css`, `javascript`, `node-express`, `mysql`, `project`, `learning-outcomes`, `conclusion`.
+Page web addresses must match: `home`, `about-me`, `html`, `css`, `javascript`, `node-express`, `mongodb`, `project`, `learning-outcomes`, `conclusion`.
 
 ## Editing
 

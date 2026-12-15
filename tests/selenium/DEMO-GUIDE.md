@@ -11,7 +11,7 @@ A script for presenting the automated UI tests of the Hostel Bill Generator in a
 
 ## 2. Before the demo (2 minutes, do this before you are called)
 
-1. Start MySQL (WAMP) and open two PowerShell windows in the project folder.
+1. Make sure you are connected to the internet (the MongoDB database is online) and open two PowerShell windows in the project folder.
 2. Window 1: start the app.
    ```powershell
    npm start
@@ -83,7 +83,7 @@ $env:BASE_URL = "https://hostel-bill-generator.vercel.app"; npm run test:report
 
 | Problem | Fix |
 |---|---|
-| `ECONNREFUSED` / all tests fail at once | The app is not running. Start it with `npm start`, and make sure MySQL is on. |
+| `ECONNREFUSED` / all tests fail at once | The app is not running. Start it with `npm start`, and check your internet connection, because the MongoDB database is online. |
 | `SessionNotCreatedError` | Chrome updated mid-way. Run the command again; Selenium Manager fetches the matching driver. |
 | Login tests fail | Demo data missing. Run `npm run setup` once. |
 | Port 3000 busy | Start the app with another port and point the tests at it: `$env:BASE_URL = "http://localhost:3001"`. |

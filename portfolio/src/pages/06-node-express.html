@@ -31,13 +31,13 @@
       <div class="glass strong ch-hero-main" data-reveal>
         <div class="ch-tag"><span class="pill"><i></i>Chapter 05</span><span class="pill mono">Node.js · Express 4</span></div>
         <h1 class="h1 split" id="t">The server that <span class="serif grad">decides</span>.</h1>
-        <p class="lead">Node.js let me run JavaScript on the server, and Express turned it into a web API. My server checks who is logged in, decides what each role may do, validates every input, talks to MySQL and answers in JSON. The browser only ever sees what it is allowed to.</p>
+        <p class="lead">Node.js let me run JavaScript on the server, and Express turned it into a web API. My server checks who is logged in, decides what each role may do, validates every input, talks to MongoDB and answers in JSON. The browser only ever sees what it is allowed to.</p>
       </div>
       <div class="glass" data-reveal style="--d:.12s">
         <div class="ch-big" aria-hidden="true">API</div>
         <dl class="ch-facts" style="margin-top:18px">
           <div><dt>Endpoints</dt><dd>42 REST routes</dd></div>
-          <div><dt>Dependencies</dt><dd>express, mysql2, body-parser</dd></div>
+          <div><dt>Dependencies</dt><dd>express, mongodb, body-parser</dd></div>
           <div><dt>Start</dt><dd class="mono">npm start</dd></div>
         </dl>
       </div>
@@ -52,7 +52,7 @@
         <div class="glass tilt" style="--c:#a3e635"><span class="k">RUNTIME</span><h3>Node.js &amp; npm</h3><p>Modules with <code>require</code>, packages from npm, and scripts like <code>npm start</code> and <code>npm run setup</code>.</p></div>
         <div class="glass tilt" style="--c:#2dd4bf"><span class="k">ROUTING</span><h3>REST routes</h3><p>GET reads, POST creates, PUT and PATCH update, DELETE removes. URLs name resources: <code>/api/bills/:id</code>.</p></div>
         <div class="glass tilt" style="--c:#60a5fa"><span class="k">MIDDLEWARE</span><h3>The request pipeline</h3><p>Body parsing, static files and a <code>getUser</code> step run before every route and attach the logged-in user.</p></div>
-        <div class="glass tilt" style="--c:#ff7a2f"><span class="k">AUTH</span><h3>Sessions &amp; cookies</h3><p>Login creates a random token stored in a <code>sessions</code> table and an HTTP cookie, with an expiry time.</p></div>
+        <div class="glass tilt" style="--c:#ff7a2f"><span class="k">AUTH</span><h3>Sessions &amp; cookies</h3><p>Login creates a random token stored in a <code>sessions</code> collection and an HTTP cookie, with an expiry time.</p></div>
         <div class="glass tilt" style="--c:#8b7bff"><span class="k">ACCESS CONTROL</span><h3>Role checks</h3><p>An <code>allow()</code> helper answers 401 if nobody is logged in and 403 if the role is not permitted.</p></div>
         <div class="glass tilt" style="--c:#ff6b9a"><span class="k">ERRORS</span><h3>Status codes</h3><p>400 for bad input, 401, 403, 500, and a friendly message when port 3000 is already in use.</p></div>
       </div>
@@ -82,7 +82,7 @@
           <div class="node"><small>02 · EXPRESS</small><b>body-parser</b><p>Reads the JSON body</p></div>
           <div class="node"><small>03 · MIDDLEWARE</small><b>getUser</b><p>Cookie → session → user</p></div>
           <div class="node"><small>04 · ROUTE</small><b>allow(roles)</b><p>401 / 403 or continue</p></div>
-          <div class="node"><small>05 · DATABASE</small><b>MySQL</b><p>Query, then reply in JSON</p></div>
+          <div class="node"><small>05 · DATABASE</small><b>MongoDB</b><p>Query, then reply in JSON</p></div>
         </div>
         <div class="status" id="status" aria-live="polite">Choose a role and a request, then press Send.</div>
       </div>
@@ -108,55 +108,55 @@
     <section class="section" aria-labelledby="t5">
       <div class="sec-head">
         <div><span class="kicker"><b>04</b>&nbsp;From the project</span><h2 class="h2 split" id="t5">Real server code, straight from <span class="serif grad">app.js</span>.</h2></div>
-        <p class="lead" data-reveal>The middleware that identifies the user, and the helper that guards every protected route.</p>
+        <p class="lead" data-reveal>The middleware that identifies the user, and the wrapper that guards every protected route.</p>
       </div>
       <div class="grid g2">
 <win file="app.js · middleware" lang="js">
-function getUser(req, res, next) {
-    var token = (req.headers.cookie || '').split(';')
+app.use(async function(req, res, next) {
+    var cookie = (req.headers.cookie || '').split(';')
         .map(function(x) { return x.trim(); })
-        .filter(function(x) { return x.indexOf('sid=') == 0; })[0];
-    if(!token) { req.user = null; return next(); }
-    token = token.substring(4);
-    con.query("SELECT users.* FROM users JOIN sessions ON users.user_id=sessions.user_id " +
-        "WHERE sessions.token=" + con.escape(token) +
-        " AND sessions.expires_at &gt; NOW() AND users.status='Active'",
-        function(err, rows) {
-            if(err) return res.status(500).json({error:err.message});
-            req.user = rows[0] || null;
-            next();
+        .find(function(x) { return x.indexOf('sid=') == 0; });
+    req.user = null;
+    if(!cookie) return next();
+    try {
+        var db = await getDb();
+        var session = await db.collection('sessions').findOne({
+            token: cookie.substring(4), expires_at: {$gt: new Date()}
         });
-}
-app.use(getUser);
+        if(session) {
+            req.user = await db.collection('users').findOne({
+                user_id: session.user_id, status: 'Active'
+            });
+            req.token = session.token;
+        }
+        next();
+    } catch(err) { sendError(res, err); }
+});
 </win>
 <win file="app.js · access control" lang="js">
-function needLogin(req, res) {
-    if(!req.user) { res.status(401).json({error:'Please log in'}); return false; }
-    return true;
-}
-function allow(req, res, roles) {
-    if(!needLogin(req, res)) return false;
-    if(roles.indexOf(req.user.role_key) &lt; 0) {
-        res.status(403).json({error:'You do not have permission for this action'});
-        return false;
-    }
-    return true;
+function route(roles, handler) {
+    return async function(req, res) {
+        try {
+            if(roles != 'public' &amp;&amp; !req.user) throw fail(401, 'Please log in');
+            if(Array.isArray(roles) &amp;&amp; roles.indexOf(req.user.role_key) &lt; 0)
+                throw fail(403, 'You do not have permission for this action');
+            await handler(req, res, await getDb());
+        } catch(err) { sendError(res, err); }
+    };
 }
 
-app.post('/api/bills/generate', function(req, res) {
-    if(!allow(req, res, ['admin','warden'])) return;
+app.post('/api/bills/generate', route(['admin','warden'], async function(req, res, db) {
     var month = req.body.month;
-    if(!validMonth(month)) return bad(res, 'Choose a valid month');
-    q(res, billSql(month), function(r) {
-        res.json({message: r.affectedRows + ' draft bills generated for ' + month,
-                  created: r.affectedRows});
-    });
-});
+    if(!validMonth(month)) throw bad('Choose a valid month');
+    var created = await billing.generateBills(db, month);
+    res.json({message: created + ' draft bills generated for ' + month + '. ...',
+              created: created});
+}));
 </win>
       </div>
     </section>
 
-    <next page="mysql" title="Store it in <span class='serif grad'>MySQL</span>"/>
+    <next page="mongodb" title="Store it in <span class='serif grad'>MongoDB</span>"/>
   </div>
 </main>
 <script>

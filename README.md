@@ -8,7 +8,7 @@
 
 ![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white)
 ![Selenium](https://img.shields.io/badge/Selenium-43B02A?logo=selenium&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white)
 
@@ -24,7 +24,7 @@ Hostel billing is repetitive, error-prone arithmetic: mess charges depend on the
 
 | | |
 |---|---|
-| **42** REST API routes | **12** MySQL tables |
+| **42** REST API routes | **12** MongoDB collections |
 | **3** roles with their own access | **0** front-end frameworks: plain HTML, CSS and JavaScript |
 
 ## Live demo
@@ -82,14 +82,14 @@ Permissions are enforced on the server for every route, not just hidden in the m
 |---|---|
 | Client | HTML5, CSS3 (custom properties, Grid, Flexbox, container queries), vanilla JavaScript with `fetch()` |
 | Server | Node.js, Express 4, body-parser |
-| Database | MySQL (via `mysql2`); any MySQL-compatible host such as TiDB Cloud works in production |
+| Database | MongoDB Atlas, through the official `mongodb` driver: unique indexes, schema validation, aggregation pipelines and transactions |
 | Testing | Selenium WebDriver 4, Mocha, Mochawesome HTML reports |
 | Hosting | Vercel (Express runs as a Vercel Function; `public/` is served from the CDN) |
 
 ### Architecture
 
 ```
-Browser (HTML / CSS / JS)  ──JSON over HTTP──▶  Express (42 routes, sessions, role checks)  ──SQL──▶  MySQL (12 tables)
+Browser (HTML / CSS / JS)  ──JSON over HTTP──▶  Express (42 routes, sessions, role checks)  ──mongodb driver──▶  MongoDB Atlas (12 collections)
 ```
 
 The browser never talks to the database directly. Every request goes through the server, which first checks who is asking.
@@ -97,9 +97,10 @@ The browser never talks to the database directly. Every request goes through the
 ### Security
 
 - **Passwords** are never stored. Each is hashed with PBKDF2-SHA256 (10,000 iterations) and a random 16-byte salt.
-- **Sessions** use random tokens stored in a `sessions` table with an expiry, sent as an `HttpOnly` cookie.
+- **Sessions** use random tokens stored in a `sessions` collection with an expiry (MongoDB deletes expired ones itself), sent as an `HttpOnly` cookie.
 - **Authorisation** is checked on the server for every protected route; students are filtered to their own records.
-- **SQL injection**: every user value is escaped by the MySQL driver and numeric ids are parsed as integers.
+- **NoSQL injection**: only text and numbers from a request can reach a query, so operators such as `$ne` are never accepted; ids are parsed as integers.
+- **Payments** are saved in a transaction: the receipt and the bill's new balance are stored together or not at all.
 - **XSS**: all data is escaped before it is written into the page.
 - **Secrets**: database credentials come from environment variables and are never committed.
 
@@ -108,10 +109,11 @@ The browser never talks to the database directly. Every request goes through the
 ```
 hostel-bill-generator/
 ├── app.js               # Express app: all 42 API routes
-├── db.js                # Database settings, read from environment variables
-├── createdatabase.js    # Setup step 1: creates the database
-├── createtables.js      # Setup step 2: creates the 12 tables
-├── insertdata.js        # Setup step 3: demo users, rooms, students and bills
+├── billing.js           # Bill calculation
+├── db.js                # MongoDB connection, transactions and id counters
+├── createcollections.js # Setup step 1: 12 collections, unique indexes, validation rules
+├── insertdata.js        # Setup step 2: demo users, rooms, students and bills
+├── scripts/             # npm run db:connect helper
 ├── public/              # Website: landing page, login, dashboard, bills, CSS, JS, images
 ├── tests/selenium/      # Selenium UI test suite and demo guide
 └── portfolio/           # Course portfolio pages (Google Sites embeds)
@@ -119,14 +121,13 @@ hostel-bill-generator/
 
 ## Run locally
 
-**Requirements:** Node.js 20 or newer, a MySQL server (WAMP, XAMPP or MySQL Community), and Google Chrome for the tests.
+**Requirements:** Node.js 20 or newer, a free MongoDB Atlas cluster (nothing to install), and Google Chrome for the tests.
 
 ```bash
 git clone https://github.com/sujaysrd-byte/hostel-bill-generator.git
 cd hostel-bill-generator
 npm install
-cp .env.example .env      # then put your MySQL password in DB_PASSWORD
-npm run setup             # creates the database, the 12 tables and demo data
+npm run db:connect        # paste your Atlas link: saves it, then creates the collections and demo data
 npm start                 # http://localhost:3000
 ```
 
@@ -134,12 +135,8 @@ npm start                 # http://localhost:3000
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `DB_HOST` | `127.0.0.1` | MySQL host |
-| `DB_PORT` | `3306` | MySQL port |
-| `DB_USER` | `root` | MySQL user |
-| `DB_PASSWORD` | *(empty)* | MySQL password |
-| `DB_NAME` | `hostelbill` | Database name |
-| `DB_SSL` | *(off)* | Set to `true` for cloud databases that require TLS |
+| `MONGODB_URI` | *(required)* | MongoDB connection link, including the database user's password |
+| `MONGODB_DB` | `hostelbill` | Database name |
 | `PORT` | `3000` | Local server port |
 
 ## Testing with Selenium
@@ -164,10 +161,10 @@ ChromeDriver is downloaded automatically by Selenium Manager; no manual driver s
 
 ## Deployment
 
-Production runs on **Vercel** with a **TiDB Cloud Starter** database (free, MySQL-compatible, TLS). `app.js` exports the Express app, which Vercel runs as a function; `public/` is served from Vercel's CDN.
+Production runs on **Vercel** with a free **MongoDB Atlas** cluster (encrypted connection). `app.js` exports the Express app, which Vercel runs as a function; `public/` is served from Vercel's CDN.
 
-1. Create a free TiDB Cloud Starter resource, open **Connect**, click **Generate Password** and copy the `mysql://` link.
-2. Run `npm run db:connect` and paste the link. The helper writes the `DB_*` settings to `.env`, stores the same values as Production environment variables in the linked Vercel project, and runs `npm run setup` to create the tables and demo data.
+1. In [MongoDB Atlas](https://www.mongodb.com/atlas) create a free cluster and a database user. Under **Network Access** allow `0.0.0.0/0`, because Vercel has no fixed address. Then open **Connect > Drivers** and copy the `mongodb+srv://` link.
+2. Run `npm run db:connect` and paste the link. The helper checks the connection, writes `MONGODB_URI` to `.env`, stores it as a Production environment variable in the linked Vercel project, and runs `npm run setup` to create the collections and demo data.
 3. Deploy with `vercel deploy --prod`.
 4. Verify the live site with the Selenium suite: `$env:BASE_URL = "https://hostel-bill-generator.vercel.app"; npm run test:report`.
 

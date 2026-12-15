@@ -17,8 +17,8 @@ const HEIGHTS = {
   '04-css.html': { desktop: 3420, mobile: 5410 },
   '05-javascript.html': { desktop: 3290, mobile: 5660 },
   '06-node-express.html': { desktop: 4090, mobile: 6360 },
-  '07-mysql.html': { desktop: 3550, mobile: 7120 },
-  '08-project.html': { desktop: 6850, mobile: 11770 },
+  '07-mongodb.html': { desktop: 3550, mobile: 7120 },
+  '08-project.html': { desktop: 7000, mobile: 11770 },
   '09-learning-outcomes.html': { desktop: 3350, mobile: 6300 },
   '10-conclusion.html': { desktop: 2500, mobile: 3660 },
 };
