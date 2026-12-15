@@ -69,13 +69,26 @@ function chartHtml(monthly, key) {
     while(last > 0 && !vals[last]) last--;
     var change = last > 0 && vals[last - 1] > 0 ? Math.round((vals[last] - vals[last - 1]) / vals[last - 1] * 100) : null;
     var cols = monthly.map(function(m, i) {
-        var hi = i == last, height = Math.max(4, Math.round(vals[i] / top * 100));
+        var hi = i == last, height = vals[i] > 0 ? Math.max(4, Math.round(vals[i] / top * 100)) : 0;
         var tag = hi && change !== null ? '<span class="rev-tag">' + (change >= 0 ? '▲ +' : '▼ ') + change + '%</span>' : '';
-        return '<div class="rev-col' + (hi ? ' is-hi' : '') + '"><div class="rev-track"><div class="rev-bar' + (hi ? ' hi' : '') + '" style="height:' + height + '%;animation-delay:' + (i * 40) + 'ms">' +
+        return '<div class="rev-col' + (hi ? ' is-hi' : '') + '"><div class="rev-track"><div class="rev-bar' + (hi ? ' hi' : '') + (vals[i] > 0 ? '' : ' nil') + '" style="height:' + height + '%;animation-delay:' + (150 + i * 45) + 'ms">' +
             '<span class="rev-tip">' + inr(vals[i]) + '</span>' + tag + (hi ? '<span class="rev-val">' + short(vals[i]) + '</span>' : '') + '</div></div>' +
             '<div class="rev-x">' + h(monthLabel(m.bill_month).slice(0, 3)) + '</div></div>';
     }).join('');
     return '<div class="rev-chart"><div class="rev-y">' + y + '</div><div class="rev-cols">' + cols + '</div></div>';
+}
+
+// Swaps Billed and Collected: the liquid moves from its old level to the new one.
+function pourChart(monthly, series) {
+    var levels = Array.prototype.map.call(main.querySelectorAll('.rev-bar'), function(b) { return b.style.height; });
+    fillInto('revChart', chartHtml(monthly, series));
+    Array.prototype.forEach.call(main.querySelectorAll('.rev-bar'), function(bar, i) {
+        var level = bar.style.height;
+        bar.style.animation = 'none';
+        bar.style.height = levels[i] || '0%';
+        void bar.offsetHeight; // let the browser see the old level first
+        bar.style.height = level;
+    });
 }
 
 function revenueHead(monthly, key) {
@@ -105,19 +118,19 @@ function calendarHtml(offset, dueDays) {
         '<button class="iconbtn" type="button" data-cal="1" aria-label="Next month">' + icon('right') + '</button></div><div class="cal">' + cells + '</div>';
 }
 
-var DONUT = [['rent', 'Room rent', '#ff7a2f'], ['mess', 'Mess charges', '#3fcf7e'], ['utilities', 'Electricity & water', '#f4c84a'], ['upkeep', 'Maintenance & other', '#6f9dff'], ['fines', 'Fines', '#b69cff']];
+var DONUT = [['rent', 'Room rent', '#f2691f'], ['mess', 'Mess charges', '#2f9e62'], ['utilities', 'Electricity & water', '#f3b33d'], ['upkeep', 'Maintenance & other', '#3f86c9'], ['fines', 'Fines', '#8d73d6']];
 function donutHtml(br) {
     var parts = DONUT.map(function(c) { return {label: c[1], color: c[2], value: Number(br[c[0]]) || 0}; });
     var total = parts.reduce(function(s, p) { return s + p.value; }, 0);
-    // Exact proportional ring: a conic gradient, with a thin dark gap between segments.
+    // Exact proportional ring: a conic gradient, with a thin clear gap between segments.
     var stops = [], at = 0, GAP = 0.8;
     parts.forEach(function(p) {
         if(!p.value) return;
         var share = p.value / total * 100, endAt = at + share;
-        stops.push(p.color + ' ' + at.toFixed(2) + '% ' + Math.max(at, endAt - GAP).toFixed(2) + '%', '#121213 ' + Math.max(at, endAt - GAP).toFixed(2) + '% ' + endAt.toFixed(2) + '%');
+        stops.push(p.color + ' ' + at.toFixed(2) + '% ' + Math.max(at, endAt - GAP).toFixed(2) + '%', 'transparent ' + Math.max(at, endAt - GAP).toFixed(2) + '% ' + endAt.toFixed(2) + '%');
         at = endAt;
     });
-    var ring = total > 0 ? 'conic-gradient(' + stops.join(',') + ')' : '#1d1d1f';
+    var ring = total > 0 ? 'conic-gradient(' + stops.join(',') + ')' : 'rgba(96,62,32,.12)';
     var legend = parts.map(function(p) { return '<li><i style="background:' + p.color + '"></i>' + p.label + '<b>' + pct(p.value, total) + '%</b></li>'; }).join('');
     var ranked = parts.slice().sort(function(a, b) { return b.value - a.value; });
     var note = total > 0 ? 'Most of the billing comes from ' + ranked[0].label.toLowerCase() + ' and ' + ranked[1].label.toLowerCase() + '. Fines make up ' + pct(Number(br.fines) || 0, total) + '% of the total.' : 'The breakdown appears once bills are finalised.';
@@ -160,12 +173,12 @@ function summaryHtml(stats) {
         tiles = [['Overdue bills', od, od > 0 ? 'Follow up' : 'Clear', od > 0 ? 'red' : ''], ['Draft bills', drafts, drafts > 0 ? 'To finalise' : 'None', drafts > 0 ? 'orange' : '']];
     }
     var quick = NAV[ME.role_key].slice(1, 4).map(function(n) { return '<a href="#' + n[0] + '">' + icon(n[0]) + n[1] + '</a>'; }).join('');
-    return '<p class="sum-label">Billing summary</p><p class="sum-text">' + h(text) + '</p><div class="tiles">' + tiles.map(function(t) {
+    return '<p class="sum-text">' + h(text) + '</p><div class="tiles">' + tiles.map(function(t) {
         return '<div class="tile"><span>' + t[0] + '</span><div><strong>' + h(t[1]) + '</strong><span class="tag ' + t[3] + '">' + t[2] + '</span></div></div>';
     }).join('') + '</div><div class="quick">' + quick + '</div>';
 }
 
-var ROUTINE = [['Attendance', 'Mark mess attendance every day.'], ['Room charges', 'Enter electricity, water and other charges at month end.'], ['Fines', 'Add any fines for the month.'], ['Generate', 'Generate bills, preview and correct, then finalise.'], ['Collect', 'Accounts records payments and issues receipts.']];
+var ROUTINE = [['Attendance', 'Mark mess attendance every day.'], ['Room charges', 'Enter electricity, water and other charges at month end.'], ['Fines', 'Add any fines for the month.'], ['Generate', 'Generate bills, preview and correct, then finalise.'], ['Collect', 'The admin records payments and issues receipts.']];
 
 function dashboardHtml(d) {
     var stats = d.stats || [], monthly = fillYear(d.monthly || []), recent = d.recent || [];
@@ -183,8 +196,8 @@ function dashboardHtml(d) {
             '<div class="cal-foot"><span class="ico">' + icon('chart') + '</span><div><strong>' + inr(focus[1]) + '</strong><small>' + focus[0] + '</small></div>' +
             '<span class="pill ' + (focus[1] > 0 ? 'orange' : '') + '" style="margin-left:auto">' + (focus[1] > 0 ? 'Open' : 'Clear') + '</span></div></section>' +
         '<section class="panel span-4 sum-card"><div class="ph"><h2 class="sum-title">' + icon('sparkle') + 'At a glance</h2></div>' + summaryHtml(stats) + '</section>' +
-        '<section class="panel span-4 donut-card"><div class="ph"><h2>Where it goes</h2><span class="chip" style="height:38px">All bills</span></div>' + donutHtml(d.breakdown || {}) + '</section>' +
-        '<section class="panel span-4 inv-card"><div class="ph"><h2>Recent bills</h2><a class="iconbtn" href="#bills" aria-label="Open bills" style="width:38px;height:38px">' + icon('plus') + '</a></div>' +
+        '<section class="panel span-4 donut-card"><div class="ph"><h2>Where it goes</h2><span class="chip">All bills</span></div>' + donutHtml(d.breakdown || {}) + '</section>' +
+        '<section class="panel span-4 inv-card"><div class="ph"><h2>Recent bills</h2><a class="iconbtn" href="#bills" aria-label="Open bills">' + icon('plus') + '</a></div>' +
             invoicesHtml(recent, billed, collected) + '<a class="more" href="#bills">View all bills ' + icon('arrow') + '</a></section>' +
         (isRole('admin', 'warden') ? '<section class="panel span-12"><div class="ph"><h2>Monthly routine</h2></div><ol class="steps">' +
             ROUTINE.map(function(r) { return '<li><strong>' + r[0] + '</strong>' + r[1] + '</li>'; }).join('') + '</ol></section>' : '') +
@@ -217,13 +230,16 @@ function renderDashboard() {
                 var series = seg.getAttribute('data-series');
                 Array.prototype.forEach.call(main.querySelectorAll('[data-series]'), function(b) { b.classList.toggle('on', b === seg); });
                 fillInto('revHead', revenueHead(monthly, series));
-                fillInto('revChart', chartHtml(monthly, series));
+                pourChart(monthly, series);
                 return;
             }
             var cal = e.target.closest('[data-cal]');
             if(cal) {
-                calOffset += Number(cal.getAttribute('data-cal'));
+                var turn = cal.getAttribute('data-cal');
+                calOffset += Number(turn);
                 fillInto('calBox', calendarHtml(calOffset, d.dueDays));
+                $('calBox').style.setProperty('--turn', turn); // the month slides in from that side
+                main.querySelector('[data-cal="' + turn + '"]').focus();
             }
         };
     });

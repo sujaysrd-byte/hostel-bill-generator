@@ -391,7 +391,7 @@ function route() {
     Array.prototype.forEach.call(document.querySelectorAll('#nav a'), function(a) { a.className = a.getAttribute('data-v') == name ? 'on' : ''; });
     $('sidebar').classList.remove('open');
     main.onclick = null; main.oninput = null;
-    main.innerHTML = '<p class="empty">Loading...</p>';
+    main.innerHTML = '<p class="sr">Loading</p><div class="ghosts" aria-hidden="true"><i></i><i></i></div>';
     pageNumber++;
     var result = VIEWS[name]();
     if(result && result.catch) result.catch(fail);

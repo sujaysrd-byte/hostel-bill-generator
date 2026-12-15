@@ -2,7 +2,7 @@
 // Confirming calls the existing POST /api/payments route, which writes the receipt, adds to paid_amount
 // and sets the bill to Paid (or Partial). The dashboard reads the same tables, so it updates on its own.
 // Relies on app.js helpers (api, h, money, monthLabel, badge, setTitle, main, isRole, today, fail, $)
-// and dashboard.js helpers (icon, inr).
+// and dashboard.js helpers (icon, inr, fillInto).
 
 var PAY_MODES = ['Cash', 'UPI', 'Card', 'Bank Transfer', 'Cheque'];
 
@@ -97,19 +97,26 @@ function openPayDialog(b, onPaid) {
 function renderDues() {
     setTitle('Pending dues');
     var canPay = isRole('admin'), filter = 'all', all = [];
+    function rows() {
+        return duesRows(filter == 'overdue' ? all.filter(function(b) { return Number(b.is_overdue); }) : all, canPay);
+    }
     function draw() {
-        var list = filter == 'overdue' ? all.filter(function(b) { return Number(b.is_overdue); }) : all;
         main.replaceChildren();
         main.insertAdjacentHTML('beforeend', duesStats(all) + '<div class="panel"><div class="ph"><h2>Bills awaiting payment</h2>' +
             '<div class="seg"><button type="button" data-f="all" class="' + (filter == 'all' ? 'on' : '') + '">All</button><button type="button" data-f="overdue" class="' + (filter == 'overdue' ? 'on' : '') + '">Overdue only</button></div></div>' +
-            (canPay ? '' : '<p class="note" style="margin-top:0">Payments are confirmed by the admin.</p>') + duesRows(list, canPay) + '</div>');
+            (canPay ? '' : '<p class="note" style="margin-top:0">Payments are confirmed by the admin.</p>') + '<div id="duesTable">' + rows() + '</div></div>');
     }
     function load() {
         return api('GET', '/api/dues').then(function(d) { all = d.dues || []; draw(); });
     }
     main.onclick = function(e) {
         var f = e.target.closest('[data-f]');
-        if(f) { filter = f.getAttribute('data-f'); draw(); return; }
+        if(f) {
+            filter = f.getAttribute('data-f');
+            Array.prototype.forEach.call(main.querySelectorAll('[data-f]'), function(b) { b.classList.toggle('on', b === f); });
+            fillInto('duesTable', rows());
+            return;
+        }
         var p = e.target.closest('[data-pay]');
         if(!p) return;
         var id = Number(p.getAttribute('data-pay'));

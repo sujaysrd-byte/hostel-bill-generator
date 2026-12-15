@@ -4,27 +4,33 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Log in - Hostel Bill Generator</title>
-  <link rel="stylesheet" href="/css/style.css?v=19">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-36 -36 72 72'%3E%3Crect x='-36' y='-36' width='72' height='72' rx='20' fill='%23ee6a22'/%3E%3Cpath d='M0 -21.5L22 -3H18V16Q18 21 13 21H-13Q-18 21 -18 16V-3H-22Z' fill='%23fff'/%3E%3Cpath d='M-5 21V9.5Q-5 5 0 5Q5 5 5 9.5V21Z' fill='%23ee6a22'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/style.css?v=20">
 </head>
-<body>
+<body class="gate">
+  <div class="sky" aria-hidden="true"></div>
   <header class="top"><a class="logo" href="/">Hostel Bill Generator</a></header>
-  <div class="authbox">
-    <h2>Log in</h2>
+  <main class="authbox">
+    <h1>Log in</h1>
     <form id="loginForm">
       <div class="row"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="username"></div>
       <div class="row"><label for="password">Password</label><input id="password" name="password" type="password" required autocomplete="current-password"></div>
-      <div id="msg" class="msg"></div>
+      <div id="msg" class="msg" role="alert"></div>
       <button class="btn" type="submit">Log in</button>
     </form>
     <p>New student? <a href="/register.html">Register with your USN</a></p>
     <div class="demo">
-      <strong>Demo logins</strong> (password <code>Password@123</code>)<br>
-      Admin: admin@hostel.test<br>
-      Warden: warden@hostel.test<br>
-      Student: student1@hostel.test
+      <p>Try a demo login. It fills in the form for you.</p>
+      <div class="demo-pick">
+        <button type="button" data-demo="admin@hostel.test">Admin</button>
+        <button type="button" data-demo="warden@hostel.test">Warden</button>
+        <button type="button" data-demo="student1@hostel.test">Student</button>
+      </div>
+      <p>Every demo login uses the password <code>Password@123</code></p>
     </div>
-  </div>
+  </main>
   <script src="/js/api.js?v=2"></script>
-  <script src="/js/login.js"></script>
+  <script src="/js/login.js?v=2"></script>
+  <script src="/js/glass.js?v=1"></script>
 </body>
 </html>

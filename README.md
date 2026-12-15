@@ -46,6 +46,7 @@ Demo accounts (all use the password `Password@123`). These are sample accounts w
 | Admin dashboard | Student view |
 |---|---|
 | ![Admin dashboard](docs/screenshots/admin-dashboard.png) | ![Student dashboard](docs/screenshots/student-dashboard.png) |
+| ![Login page](docs/screenshots/login.png) | ![Confirming a payment](docs/screenshots/payment.png) |
 
 *Captured automatically by the Selenium test suite.*
 
@@ -122,7 +123,7 @@ hostel-bill-generator/
 
 ## Run locally
 
-**Requirements:** Node.js 20 or newer, a free MongoDB Atlas cluster (nothing to install), and Google Chrome for the tests.
+**Requirements:** Node.js 22.9 or newer, a free MongoDB Atlas cluster (nothing to install), and Google Chrome for the tests.
 
 ```bash
 git clone https://github.com/sujaysrd-byte/hostel-bill-generator.git

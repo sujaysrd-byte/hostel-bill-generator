@@ -39,6 +39,7 @@ For the real demonstration, use the live site. All demo accounts use the passwor
 5. Log out, log in as `admin@hostel.test`, open **Pending dues** and record a small payment. A receipt number appears.
 6. Try to pay more than the balance. It is refused.
    After each action, point out the pop-up in the centre of the screen: green tick for success, red mark for a problem.
+   On the dashboard, switch **Billed** and **Collected**: the liquid in the monthly tubes moves to the new level. On the login page, the **Admin**, **Warden** and **Student** buttons fill in the demo login for you.
 7. Log out, log in as `student1@hostel.test`. Only that student's own bills are shown.
 
 ## 3. Show that the data is in MongoDB (2 minutes)

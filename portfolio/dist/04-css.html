@@ -282,29 +282,37 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
       <div class="glass pad" data-reveal>
         <span class="kicker">Dashboard palette · public/css/style.css</span>
         <div class="tokens" data-stagger=".05">
-          <div class="tok"><span class="sw" style="--c:#070707"></span>--bg</div>
-          <div class="tok"><span class="sw" style="--c:#121213"></span>--panel</div>
-          <div class="tok"><span class="sw" style="--c:#f4f4f5"></span>--text</div>
-          <div class="tok"><span class="sw" style="--c:#ff7a2f"></span>--accent</div>
-          <div class="tok"><span class="sw" style="--c:#6f9dff"></span>--blue</div>
+          <div class="tok"><span class="sw" style="--c:#f7f1ea"></span>--paper</div>
+          <div class="tok"><span class="sw" style="--c:#ffb37a"></span>--s1</div>
+          <div class="tok"><span class="sw" style="--c:#1d1712"></span>--text</div>
+          <div class="tok"><span class="sw" style="--c:#f2691f"></span>--accent</div>
+          <div class="tok"><span class="sw" style="--c:#3f86c9"></span>--sky</div>
           <div class="tok"><span class="sw" style="--c:#3fcf7e"></span>--green</div>
-          <div class="tok"><span class="sw" style="--c:#f4c84a"></span>--yellow</div>
-          <div class="tok"><span class="sw" style="--c:#ff5d5d"></span>--red</div>
+          <div class="tok"><span class="sw" style="--c:#f3b33d"></span>--honey</div>
+          <div class="tok"><span class="sw" style="--c:#d23b3b"></span>--red</div>
         </div>
       </div>
       <div class="grid g2" style="margin-top:20px">
 <figure class="win" data-reveal style="margin:0"><div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">public/css/style.css</span><button class="copy" type="button" data-copy="code3">Copy</button></div><pre><code id="code3" data-lang="css">:root {
-  --bg:#070707; --panel:#121213; --line:#232326;
-  --text:#f4f4f5; --muted:#8b8b90;
-  --accent:#ff7a2f; --accent-wash:rgba(255,122,47,.14);
-  --blue:#6f9dff; --green:#3fcf7e; --red:#ff5d5d;
+  --paper:#f7f1ea; --text:#1d1712; --muted:#6b6157;
+  --accent:#f2691f; --leaf:#2f9e62; --red:#d23b3b;
+  --edge:rgba(255,255,255,.85);
+  --fill:linear-gradient(150deg, rgba(255,255,255,.78),
+    rgba(255,255,255,.46) 46%, rgba(255,255,255,.62));
+}
+
+/* Liquid glass: the top bar bends and blurs what scrolls under it */
+.pagebar {
+  position: sticky; top: 16px; border-radius: 36px;
+  background: var(--fill); border: 1px solid var(--edge);
+  backdrop-filter: blur(14px) saturate(1.6);
 }
 
 /* Donut chart: one conic-gradient, masked into a ring */
 .donut .ring {
-  position: absolute; inset: 0; border-radius: 50%;
-  mask: radial-gradient(circle, transparent 58%, #000 59%);
-  animation: spin-in 1.1s var(--ease) both;
+  position: absolute; inset: 4px; border-radius: 50%;
+  mask: radial-gradient(closest-side, transparent 61%, #000 62%);
+  animation: spin-in 1.1s var(--ease) backwards;
 }</code></pre></figure>
 <figure class="win" data-reveal style="margin:0"><div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">public/css/hearth.css</span><button class="copy" type="button" data-copy="code4">Copy</button></div><pre><code id="code4" data-lang="css">/* Photo gallery: a 4-column grid with spanning tiles */
 .g-grid {

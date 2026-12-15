@@ -25,11 +25,14 @@ const USERS = {
 async function startBrowser() {
   const options = new chrome.Options();
   options.addArguments('--window-size=1366,900', '--disable-search-engine-choice-screen');
+  // The demo password is a well-known one, so Chrome would cover the page with its own "change your password" box.
+  options.setUserPreferences({ credentials_enable_service: false, 'profile.password_manager_leak_detection': false });
   if (HEADLESS) options.addArguments('--headless=new');
   // Selenium Manager (built into selenium-webdriver 4) downloads the matching ChromeDriver automatically.
   return new Builder().forBrowser('chrome').setChromeOptions(options).build();
 }
 
+const PAGE_SETTLE_MS = 1500;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // In demo mode: draw an orange outline around the element and pause, so the audience can follow.
@@ -97,6 +100,7 @@ async function waitForMessage(driver, pattern) {
 }
 
 async function screenshot(driver, name) {
+  await sleep(PAGE_SETTLE_MS); // let the page finish moving
   fs.mkdirSync(SHOT_DIR, { recursive: true });
   const file = path.join(SHOT_DIR, name.replace(/[^a-z0-9]+/gi, '-').toLowerCase() + '.png');
   fs.writeFileSync(file, await driver.takeScreenshot(), 'base64');
