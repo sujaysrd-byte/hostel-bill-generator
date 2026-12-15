@@ -19,7 +19,7 @@ Each page of the portfolio is one self-contained file in `portfolio/dist/`.
 | 5 | JavaScript | 3290 | `Get-Content -Raw "D:\Virtual Studio Code\HTML-CSS\WT\hostel-bill-generator\portfolio\dist\05-javascript.html" \| Set-Clipboard` |
 | 6 | Node Express | 4090 | `Get-Content -Raw "D:\Virtual Studio Code\HTML-CSS\WT\hostel-bill-generator\portfolio\dist\06-node-express.html" \| Set-Clipboard` |
 | 7 | MongoDB | 3550 | `Get-Content -Raw "D:\Virtual Studio Code\HTML-CSS\WT\hostel-bill-generator\portfolio\dist\07-mongodb.html" \| Set-Clipboard` |
-| 8 | Project | 6850 | `Get-Content -Raw "D:\Virtual Studio Code\HTML-CSS\WT\hostel-bill-generator\portfolio\dist\08-project.html" \| Set-Clipboard` |
+| 8 | Project | 7000 | `Get-Content -Raw "D:\Virtual Studio Code\HTML-CSS\WT\hostel-bill-generator\portfolio\dist\08-project.html" \| Set-Clipboard` |
 | 9 | Learning outcomes | 3350 | `Get-Content -Raw "D:\Virtual Studio Code\HTML-CSS\WT\hostel-bill-generator\portfolio\dist\09-learning-outcomes.html" \| Set-Clipboard` |
 | 10 | Conclusion | 2500 | `Get-Content -Raw "D:\Virtual Studio Code\HTML-CSS\WT\hostel-bill-generator\portfolio\dist\10-conclusion.html" \| Set-Clipboard` |
 
