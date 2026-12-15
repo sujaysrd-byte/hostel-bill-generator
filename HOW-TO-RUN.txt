@@ -26,15 +26,13 @@ RUN
 DEMO LOGINS (password for all: Password@123)
 Admin:       admin@hostel.test
 Warden:      warden@hostel.test
-Accountant:  accounts@hostel.test
 Student:     student1@hostel.test  (up to student8@hostel.test)
 
 Passwords are stored as salted PBKDF2 hashes, not plain text.
 
 WHO CAN DO WHAT
-Admin        - everything: rooms and blocks, billing rates, user accounts, plus all warden and accountant work
+Admin        - everything: rooms and blocks, billing rates, payments and receipts, user accounts, plus all warden work
 Warden       - students, mess attendance, room charges, fines, generate / correct / finalise bills, dues, reports
-Accountant   - payments and receipts, bills, dues, reports
 Student      - own finalised bills, own payments and receipts (registers with the USN the warden entered)
 
 MONTHLY ROUTINE
@@ -45,7 +43,7 @@ MONTHLY ROUTINE
    Bill = room rent + (days present x mess rate) + electricity, water and other share + maintenance fee + fines.
    Room charges are split equally among the active students in the room.
 5. Warden previews a bill, corrects it if needed (every change is saved in the change log), then finalises it.
-6. Accountant records full or partial payments. A receipt number is created for each payment.
+6. Admin records full or partial payments. A receipt number is created for each payment.
 7. Pending dues and overdue bills appear on the Pending dues page. Overdue means the due date has passed.
    The due date is the end of the billed month plus the "due days" rate (10 days by default).
 

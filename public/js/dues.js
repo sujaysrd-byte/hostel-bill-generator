@@ -97,13 +97,13 @@ function openPayDialog(b, onPaid) {
 
 function renderDues() {
     setTitle('Pending dues');
-    var canPay = isRole('admin', 'accountant'), filter = 'all', all = [];
+    var canPay = isRole('admin'), filter = 'all', all = [];
     function draw() {
         var list = filter == 'overdue' ? all.filter(function(b) { return Number(b.is_overdue); }) : all;
         main.replaceChildren();
         main.insertAdjacentHTML('beforeend', duesStats(all) + '<div class="panel"><div class="ph"><h2>Bills awaiting payment</h2>' +
             '<div class="seg"><button type="button" data-f="all" class="' + (filter == 'all' ? 'on' : '') + '">All</button><button type="button" data-f="overdue" class="' + (filter == 'overdue' ? 'on' : '') + '">Overdue only</button></div></div>' +
-            (canPay ? '' : '<p class="note" style="margin-top:0">Payments are confirmed by the admin or accounts office.</p>') + duesRows(list, canPay) + '</div>');
+            (canPay ? '' : '<p class="note" style="margin-top:0">Payments are confirmed by the admin.</p>') + duesRows(list, canPay) + '</div>');
     }
     function load() {
         return api('GET', '/api/dues').then(function(d) { all = d.dues || []; draw(); });

@@ -192,7 +192,7 @@ function dashExtras(res, scope, cb) {
 
 // ---------- BLOCKS AND ROOMS (FR-04) ----------
 app.get('/api/blocks', function(req,res) {
-    if(!allow(req,res,['admin','warden','accountant'])) return;
+    if(!allow(req,res,['admin','warden'])) return;
     q(res, "SELECT * FROM blocks ORDER BY block_name", function(rows) { res.json({blocks:rows}); });
 });
 app.post('/api/blocks', function(req,res) {
@@ -202,7 +202,7 @@ app.post('/api/blocks', function(req,res) {
     q(res, "INSERT INTO blocks(block_name) VALUES(" + esc(name) + ")", function() { res.json({message:'Block added'}); });
 });
 app.get('/api/rooms', function(req,res) {
-    if(!allow(req,res,['admin','warden','accountant'])) return;
+    if(!allow(req,res,['admin','warden'])) return;
     q(res, "SELECT r.*, b.block_name, (SELECT COUNT(*) FROM students s WHERE s.room_id=r.room_id AND s.status='Active') AS occupants FROM rooms r JOIN blocks b ON b.block_id=r.block_id ORDER BY b.block_name, r.room_number", function(rows) { res.json({rooms:rows}); });
 });
 app.post('/api/rooms', function(req,res) {
@@ -235,7 +235,7 @@ app.delete('/api/rooms/:id', function(req,res) {
 // ---------- STUDENTS (FR-03) ----------
 var studentSelect = "SELECT s.*, r.room_number, r.room_type, b.block_name FROM students s LEFT JOIN rooms r ON r.room_id=s.room_id LEFT JOIN blocks b ON b.block_id=r.block_id";
 app.get('/api/students', function(req,res) {
-    if(!allow(req,res,['admin','warden','accountant'])) return;
+    if(!allow(req,res,['admin','warden'])) return;
     q(res, studentSelect + " ORDER BY s.name", function(rows) { res.json({students:rows}); });
 });
 function checkRoomSpace(res, roomId, studentId, cb) {
@@ -283,7 +283,7 @@ app.delete('/api/students/:id', function(req,res) {
 
 // ---------- RATE CONFIGURATION (FR-05) ----------
 app.get('/api/rates', function(req,res) {
-    if(!allow(req,res,['admin','warden','accountant'])) return;
+    if(!allow(req,res,['admin','warden'])) return;
     q(res, "SELECT * FROM rates ORDER BY rate_group, rate_id", function(rows) { res.json({rates:rows}); });
 });
 app.put('/api/rates/:key', function(req,res) {
@@ -483,7 +483,7 @@ app.get('/api/payments', function(req,res) {
     finish("");
 });
 app.post('/api/payments', function(req,res) {
-    if(!allow(req,res,['admin','accountant'])) return;
+    if(!allow(req,res,['admin'])) return;
     var b = req.body; var amount = Math.round(num(b.amount) * 100) / 100;
     var mode = ['Cash','UPI','Card','Bank Transfer','Cheque'].indexOf(b.pay_mode) >= 0 ? b.pay_mode : 'Cash';
     if(amount <= 0) return bad(res, 'Payment amount must be more than zero');
@@ -518,7 +518,7 @@ app.get('/api/payments/:id', function(req,res) {
 
 // ---------- DUES (FR-13) ----------
 app.get('/api/dues', function(req,res) {
-    if(!allow(req,res,['admin','warden','accountant'])) return;
+    if(!allow(req,res,['admin','warden'])) return;
     q(res, billSelect + " WHERE b.status IN ('Unpaid','Partial') ORDER BY is_overdue DESC, b.due_date, s.name", function(rows) {
         rows.forEach(function(r) { r.days_overdue = r.is_overdue ? Math.max(0, Math.floor((Date.now() - new Date(r.due_date).getTime()) / 86400000)) : 0; });
         res.json({dues:rows});
@@ -535,7 +535,7 @@ var defaultersSql = "SELECT s.name, s.usn, s.phone, s.parent_phone, bl.block_nam
     "FROM bills b JOIN students s ON s.student_id=b.student_id LEFT JOIN rooms r ON r.room_id=s.room_id LEFT JOIN blocks bl ON bl.block_id=r.block_id " +
     "WHERE b.status IN ('Unpaid','Partial') AND b.due_date < CURDATE() GROUP BY s.student_id, s.name, s.usn, s.phone, s.parent_phone, bl.block_name, r.room_number ORDER BY amount_due DESC";
 app.get('/api/reports/collection', function(req,res) {
-    if(!allow(req,res,['admin','warden','accountant'])) return;
+    if(!allow(req,res,['admin','warden'])) return;
     var month = validMonth(req.query.month) ? req.query.month : '';
     q(res, collectionSql(month), function(rows) {
         if(req.query.format == 'csv') return sendCsv(res, 'collection-report' + (month ? '-' + month : '') + '.csv', rows);
@@ -543,7 +543,7 @@ app.get('/api/reports/collection', function(req,res) {
     });
 });
 app.get('/api/reports/defaulters', function(req,res) {
-    if(!allow(req,res,['admin','warden','accountant'])) return;
+    if(!allow(req,res,['admin','warden'])) return;
     q(res, defaultersSql, function(rows) {
         if(req.query.format == 'csv') return sendCsv(res, 'defaulters-report.csv', rows);
         res.json({rows:rows});
@@ -551,7 +551,7 @@ app.get('/api/reports/defaulters', function(req,res) {
 });
 // Bill archive: every past bill stays searchable and can be exported
 app.get('/api/reports/archive', function(req,res) {
-    if(!allow(req,res,['admin','warden','accountant'])) return;
+    if(!allow(req,res,['admin','warden'])) return;
     var where = [];
     if(validMonth(req.query.month)) where.push("b.bill_month=" + esc(req.query.month));
     if(req.query.q) where.push("(s.name LIKE " + esc('%' + req.query.q + '%') + " OR s.usn LIKE " + esc('%' + req.query.q + '%') + ")");
@@ -572,7 +572,7 @@ app.get('/api/users', function(req,res) {
 app.post('/api/users', function(req,res) {
     if(!allow(req,res,['admin'])) return;
     var b = req.body;
-    if(['admin','warden','accountant'].indexOf(b.role_key) < 0) return bad(res, 'Choose admin, warden or accountant. Students register themselves.');
+    if(['admin','warden'].indexOf(b.role_key) < 0) return bad(res, 'Choose admin or warden. Students register themselves.');
     if(!b.name || !b.email) return bad(res, 'Name and email are required');
     if(String(b.password || '').length < 8) return bad(res, 'Password must have at least 8 characters');
     q(res, "INSERT INTO users(name,email,password_hash,role_key) VALUES(" + [b.name, String(b.email).toLowerCase(), hashPassword(b.password), b.role_key].map(esc).join(',') + ")", function() { res.json({message:'User account created'}); });

@@ -841,7 +841,7 @@ button {
 /* ---------- SECTION 7: ROLE-BASED PORTALS (4 CARDS) ---------- */
 .roles-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
 
@@ -874,7 +874,6 @@ button {
 
 .role-tag--admin { background: var(--lavender); color: var(--plum); }
 .role-tag--warden { background: var(--mint-soft); color: #135D3C; }
-.role-tag--accountant { background: #FFE6D8; color: #8D320E; }
 .role-tag--student { background: #DCEBFF; color: #1449A8; }
 
 .role-card h3 {
@@ -1167,8 +1166,7 @@ button {
   .workflow-grid {
     grid-template-columns: 1fr;
   }
-  .stats-grid,
-  .roles-grid {
+  .stats-grid {
     grid-template-columns: repeat(2, 1fr);
   }
   .cards-grid-3,

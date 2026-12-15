@@ -25,7 +25,7 @@ Hostel billing is repetitive, error-prone arithmetic: mess charges depend on the
 | | |
 |---|---|
 | **42** REST API routes | **12** MySQL tables |
-| **4** roles with their own access | **0** front-end frameworks: plain HTML, CSS and JavaScript |
+| **3** roles with their own access | **0** front-end frameworks: plain HTML, CSS and JavaScript |
 
 ## Live demo
 
@@ -39,7 +39,6 @@ Demo accounts (all use the password `Password@123`). These are sample accounts w
 |---|---|
 | Admin | `admin@hostel.test` |
 | Warden | `warden@hostel.test` |
-| Accountant | `accounts@hostel.test` |
 | Student | `student1@hostel.test` … `student8@hostel.test` |
 
 ## Screenshots
@@ -66,16 +65,16 @@ Demo accounts (all use the password `Password@123`). These are sample accounts w
 
 Permissions are enforced on the server for every route, not just hidden in the menu.
 
-| Capability | Admin | Warden | Accountant | Student |
-|---|:-:|:-:|:-:|:-:|
-| Manage blocks, rooms and rates | ✓ | | | |
-| Add and edit students | ✓ | ✓ | | |
-| Attendance, room charges and fines | ✓ | ✓ | | |
-| Generate, correct and finalise bills | ✓ | ✓ | | |
-| Record payments | ✓ | | ✓ | |
-| Pending dues and reports | ✓ | ✓ | ✓ | |
-| View bills and receipts | ✓ | ✓ | ✓ | Own only |
-| Manage user accounts | ✓ | | | |
+| Capability | Admin | Warden | Student |
+|---|:-:|:-:|:-:|
+| Manage blocks, rooms and rates | ✓ | | |
+| Add and edit students | ✓ | ✓ | |
+| Attendance, room charges and fines | ✓ | ✓ | |
+| Generate, correct and finalise bills | ✓ | ✓ | |
+| Record payments | ✓ | | |
+| Pending dues and reports | ✓ | ✓ | |
+| View bills and receipts | ✓ | ✓ | Own only |
+| Manage user accounts | ✓ | | |
 
 ## Tech stack
 

@@ -78,7 +78,7 @@
     collect: {
       tag: 'Step 04 · Payments, Receipts & CSV',
       title: 'Record payments and export reports',
-      desc: 'Accountants record full or partial payments with instant receipt numbers, track overdue dues, and export collection or defaulter reports to Excel (CSV).',
+      desc: 'Admins record full or partial payments with instant receipt numbers, track overdue dues, and export collection or defaulter reports to Excel (CSV).',
       metricValue: 'PDF + CSV',
       metricLabel: 'Receipts & Excel reports',
       rows: [

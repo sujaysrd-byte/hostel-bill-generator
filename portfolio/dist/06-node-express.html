@@ -261,12 +261,12 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
       <div class="glass demo" data-reveal>
         <div class="pipe-ctrl">
           <select id="who" aria-label="Who sends the request">
-            <option value="admin">Admin</option><option value="warden">Warden</option><option value="accountant" selected>Accountant</option><option value="student">Student</option><option value="guest">Not logged in</option>
+            <option value="admin">Admin</option><option value="warden" selected>Warden</option><option value="student">Student</option><option value="guest">Not logged in</option>
           </select>
           <select id="what" aria-label="Request">
-            <option value="POST /api/payments|admin,accountant">POST /api/payments</option>
+            <option value="POST /api/payments|admin">POST /api/payments</option>
             <option value="POST /api/bills/generate|admin,warden">POST /api/bills/generate</option>
-            <option value="GET /api/dues|admin,warden,accountant">GET /api/dues</option>
+            <option value="GET /api/dues|admin,warden">GET /api/dues</option>
             <option value="PUT /api/rates/:key|admin">PUT /api/rates/:key</option>
             <option value="GET /api/bills|any">GET /api/bills</option>
           </select>
@@ -382,16 +382,16 @@ app.post('/api/bills/generate', function(req, res) {
   });
 
   /* Route explorer: every route in app.js with the roles allowed to call it */
-  var A = 'Admin', W = 'Warden', C = 'Accountant', ANY = 'Any user', PUB = 'Public';
+  var A = 'Admin', W = 'Warden', ANY = 'Any user', PUB = 'Public';
   var R = [
     ['POST','/api/auth/login',PUB],['POST','/api/auth/logout',PUB],['GET','/api/auth/me',ANY],['POST','/api/auth/register',PUB],['GET','/api/dashboard',ANY],
-    ['GET','/api/blocks',[A,W,C]],['POST','/api/blocks',[A]],['GET','/api/rooms',[A,W,C]],['POST','/api/rooms',[A]],['PUT','/api/rooms/:id',[A]],['DELETE','/api/rooms/:id',[A]],
-    ['GET','/api/students',[A,W,C]],['POST','/api/students',[A,W]],['PUT','/api/students/:id',[A,W]],['DELETE','/api/students/:id',[A,W]],
-    ['GET','/api/rates',[A,W,C]],['PUT','/api/rates/:key',[A]],['GET','/api/attendance',[A,W]],['POST','/api/attendance',[A,W]],['GET','/api/attendance/summary',[A,W]],
+    ['GET','/api/blocks',[A,W]],['POST','/api/blocks',[A]],['GET','/api/rooms',[A,W]],['POST','/api/rooms',[A]],['PUT','/api/rooms/:id',[A]],['DELETE','/api/rooms/:id',[A]],
+    ['GET','/api/students',[A,W]],['POST','/api/students',[A,W]],['PUT','/api/students/:id',[A,W]],['DELETE','/api/students/:id',[A,W]],
+    ['GET','/api/rates',[A,W]],['PUT','/api/rates/:key',[A]],['GET','/api/attendance',[A,W]],['POST','/api/attendance',[A,W]],['GET','/api/attendance/summary',[A,W]],
     ['GET','/api/charges',[A,W]],['POST','/api/charges',[A,W]],['GET','/api/fines',[A,W]],['POST','/api/fines',[A,W]],['DELETE','/api/fines/:id',[A,W]],
     ['POST','/api/bills/generate',[A,W]],['GET','/api/bills',ANY],['GET','/api/bills/:id',ANY],['PUT','/api/bills/:id',[A,W]],['PATCH','/api/bills/:id/finalize',[A,W]],['POST','/api/bills/finalize-month',[A,W]],['DELETE','/api/bills/:id',[A,W]],
-    ['GET','/api/payments',ANY],['POST','/api/payments',[A,C]],['GET','/api/payments/:id',ANY],['GET','/api/dues',[A,W,C]],
-    ['GET','/api/reports/collection',[A,W,C]],['GET','/api/reports/defaulters',[A,W,C]],['GET','/api/reports/archive',[A,W,C]],
+    ['GET','/api/payments',ANY],['POST','/api/payments',[A]],['GET','/api/payments/:id',ANY],['GET','/api/dues',[A,W]],
+    ['GET','/api/reports/collection',[A,W]],['GET','/api/reports/defaulters',[A,W]],['GET','/api/reports/archive',[A,W]],
     ['GET','/api/users',[A]],['POST','/api/users',[A]],['PATCH','/api/users/:id/status',[A]]
   ];
   var list = document.getElementById('routes'), q = document.getElementById('q'), count = document.getElementById('count');

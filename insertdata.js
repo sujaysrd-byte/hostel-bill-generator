@@ -64,8 +64,7 @@ function addBasics() {
     var pw = hashPassword('Password@123');
     list.push("INSERT IGNORE INTO users(name,email,password_hash,role_key,status) VALUES " +
         "('Dr. Meena Joshi','admin@hostel.test'," + con.escape(pw) + ",'admin','Active')," +
-        "('Ravi Warden','warden@hostel.test'," + con.escape(pw) + ",'warden','Active')," +
-        "('Rohit Accountant','accounts@hostel.test'," + con.escape(pw) + ",'accountant','Active')");
+        "('Ravi Warden','warden@hostel.test'," + con.escape(pw) + ",'warden','Active')");
     students.forEach(function(s, i) {
         list.push("INSERT IGNORE INTO users(name,email,password_hash,role_key,status) VALUES (" +
             [s[0], 'student' + (i + 1) + '@hostel.test', pw, 'student', 'Active'].map(function(v) { return con.escape(v); }).join(',') + ")");
@@ -133,9 +132,9 @@ function addDemoHistory() {
                 list.push("UPDATE bills SET status='Unpaid', finalized_at='2026-11-01 10:00:00' WHERE bill_month='2026-10'");
                 // Payments: students with id MOD 3 = 2 paid both bills in full, MOD 3 = 1 paid half of September only, MOD 3 = 0 paid nothing
                 // (so the dues, overdue flags and defaulter report have real rows to show)
-                list.push("INSERT INTO payments(bill_id,student_id,amount,pay_mode,paid_on,received_by) SELECT bill_id,student_id,total_amount,'UPI','2026-10-05','Rohit Accountant' FROM bills WHERE bill_month='2026-09' AND MOD(student_id,3)=2");
-                list.push("INSERT INTO payments(bill_id,student_id,amount,pay_mode,paid_on,received_by) SELECT bill_id,student_id,ROUND(total_amount/2,2),'Cash','2026-10-08','Rohit Accountant' FROM bills WHERE bill_month='2026-09' AND MOD(student_id,3)=1");
-                list.push("INSERT INTO payments(bill_id,student_id,amount,pay_mode,paid_on,received_by) SELECT bill_id,student_id,total_amount,'UPI','2026-11-04','Rohit Accountant' FROM bills WHERE bill_month='2026-10' AND MOD(student_id,3)=2");
+                list.push("INSERT INTO payments(bill_id,student_id,amount,pay_mode,paid_on,received_by) SELECT bill_id,student_id,total_amount,'UPI','2026-10-05','Dr. Meena Joshi' FROM bills WHERE bill_month='2026-09' AND MOD(student_id,3)=2");
+                list.push("INSERT INTO payments(bill_id,student_id,amount,pay_mode,paid_on,received_by) SELECT bill_id,student_id,ROUND(total_amount/2,2),'Cash','2026-10-08','Dr. Meena Joshi' FROM bills WHERE bill_month='2026-09' AND MOD(student_id,3)=1");
+                list.push("INSERT INTO payments(bill_id,student_id,amount,pay_mode,paid_on,received_by) SELECT bill_id,student_id,total_amount,'UPI','2026-11-04','Dr. Meena Joshi' FROM bills WHERE bill_month='2026-10' AND MOD(student_id,3)=2");
                 list.push("UPDATE payments SET receipt_no=CONCAT('RC',LPAD(payment_id,6,'0')) WHERE receipt_no IS NULL");
                 list.push("UPDATE bills b SET b.paid_amount=IFNULL((SELECT SUM(p.amount) FROM payments p WHERE p.bill_id=b.bill_id),0) WHERE b.bill_month IN ('2026-09','2026-10')");
                 list.push("UPDATE bills SET status=CASE WHEN paid_amount>=total_amount THEN 'Paid' WHEN paid_amount>0 THEN 'Partial' ELSE 'Unpaid' END WHERE bill_month IN ('2026-09','2026-10')");

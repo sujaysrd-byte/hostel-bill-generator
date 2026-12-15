@@ -192,8 +192,7 @@ function dashboardHtml(d) {
 }
 
 var FOOT = {
-    student: ['Pay on time', 'Bills are due by the date shown. Open My bills to see each charge and print a receipt.'],
-    accountant: ['Collections', 'Record payments against finalised bills and follow up on pending dues.']
+    student: ['Pay on time', 'Bills are due by the date shown. Open My bills to see each charge and print a receipt.']
 };
 function setFoot() {
     var f = FOOT[ME.role_key], el = document.querySelector('.sidebar .foot');

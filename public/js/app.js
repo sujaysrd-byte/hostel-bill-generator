@@ -5,10 +5,9 @@ var main = document.getElementById('main');
 var NAV = {
     admin: [['dashboard','Dashboard'],['students','Students'],['rooms','Rooms and blocks'],['rates','Rates and fines'],['attendance','Mess attendance'],['charges','Room charges'],['fines','Fines'],['bills','Bills'],['payments','Payments'],['dues','Pending dues'],['reports','Reports'],['users','User accounts']],
     warden: [['dashboard','Dashboard'],['students','Students'],['rooms','Rooms and blocks'],['rates','Rates and fines'],['attendance','Mess attendance'],['charges','Room charges'],['fines','Fines'],['bills','Bills'],['dues','Pending dues'],['reports','Reports']],
-    accountant: [['dashboard','Dashboard'],['bills','Bills'],['payments','Payments'],['dues','Pending dues'],['reports','Reports']],
     student: [['dashboard','Dashboard'],['bills','My bills'],['payments','My payments']]
 };
-var ROLE_NAMES = {admin:'Admin', warden:'Warden', accountant:'Accountant', student:'Student'};
+var ROLE_NAMES = {admin:'Admin', warden:'Warden', student:'Student'};
 
 // ---------- small helpers ----------
 function $(id) { return document.getElementById(id); }
@@ -301,7 +300,7 @@ function bills() {
 
 // ---------- PAYMENTS (FR-12) ----------
 function payments() {
-    var canPay = isRole('admin', 'accountant');
+    var canPay = isRole('admin');
     setTitle(isRole('student') ? 'My payments' : 'Payments');
     var calls = [api('GET', '/api/payments')];
     if(canPay) calls.push(api('GET', '/api/dues'));
@@ -373,7 +372,7 @@ function users() {
     setTitle('User accounts');
     return api('GET', '/api/users').then(function(d) {
         main.innerHTML = '<div class="panel"><h2>Create a staff account</h2><div class="formgrid"><div><label>Name</label><input id="uName"></div><div><label>Email</label><input id="uEmail" type="email"></div>' +
-            '<div><label>Role</label><select id="uRole"><option value="warden">Warden</option><option value="accountant">Accountant</option><option value="admin">Admin</option></select></div>' +
+            '<div><label>Role</label><select id="uRole"><option value="warden">Warden</option><option value="admin">Admin</option></select></div>' +
             '<div><label>Password (8+ characters)</label><input id="uPass" type="password"></div><div><button class="btn" id="uAdd" type="button">Create account</button></div></div><p class="note">Students create their own login on the registration page using their USN.</p></div>' +
             '<div class="panel"><h2>All accounts</h2><div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr></thead><tbody>' +
             d.users.map(function(u) {
