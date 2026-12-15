@@ -159,6 +159,8 @@ $env:BASE_URL = "https://hostel-bill-generator.vercel.app"; npm run test:report
 
 ChromeDriver is downloaded automatically by Selenium Manager; no manual driver setup is needed. See [tests/selenium/DEMO-GUIDE.md](tests/selenium/DEMO-GUIDE.md) for a step-by-step demonstration script.
 
+See [docs/TEST-REPORT-AND-DEMO.md](docs/TEST-REPORT-AND-DEMO.md) for the latest test results and a demonstration of the MongoDB version.
+
 ## Deployment
 
 Production runs on **Vercel** with a free **MongoDB Atlas** cluster (encrypted connection). `app.js` exports the Express app, which Vercel runs as a function; `public/` is served from Vercel's CDN.
