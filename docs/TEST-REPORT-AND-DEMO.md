@@ -13,22 +13,31 @@ Tested on 15 December 2026. Live site: https://hostel-bill-generator.vercel.app
 | Role permissions: admin, warden, student | Live site | All correct |
 | 55 checks on writes: bills, payments, over-payment, duplicates, two people saving at once, injection attempts | Separate test database on Atlas, since removed | 55 of 55 passed |
 | Selenium UI tests | Local app and live site | 14 of 14 passed on both |
+| Independent code review | Server and database files | No serious faults in the MongoDB code; amount limit and HTTPS-only login cookie added |
 
 **Search difference:** search now ignores capital letters (`01FE` finds `01fe`) and treats `%` and `_` as ordinary characters.
 
 ## 2. Test it yourself (5 minutes)
 
-All demo accounts use the password `Password@123`.
+**Practise on a separate database first.** The app on your computer and the live site share one real database, and finalised bills and payments cannot be deleted from the website. In PowerShell, in the project folder:
 
-1. Open the live site and log in as `warden@hostel.test`. Open **Students** and search for a name.
+```powershell
+$env:MONGODB_DB = "hostelbill_practice"
+npm run setup
+npm start
+```
+
+Open http://localhost:3000. Nothing you do there changes the real data. When you finish, **close that PowerShell window**; a new window uses the real database again.
+
+For the real demonstration, use the live site. All demo accounts use the password `Password@123`.
+
+1. Open the website and log in as `warden@hostel.test`. Open **Students** and search for a name.
 2. Open **Bills**, choose **November 2026** and press **Generate bills**. 8 draft bills are created.
 3. Press **Generate bills** again. No new bills are created, because a unique index blocks duplicates.
 4. Open one draft, correct a value and finalise it. The change log shows the old and new values.
 5. Log out, log in as `admin@hostel.test`, open **Pending dues** and record a small payment. A receipt number appears.
 6. Try to pay more than the balance. It is refused.
 7. Log out, log in as `student1@hostel.test`. Only that student's own bills are shown.
-
-The app on your computer and the live site use the **same database**. Finalised bills and payments cannot be deleted from the website, so do steps 2 and 3 for the first time in front of the teacher if you want the "8 bills created" message. To practise, delete the draft bills afterwards.
 
 ## 3. Show that the data is in MongoDB (2 minutes)
 

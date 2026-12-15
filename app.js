@@ -53,7 +53,12 @@ function route(roles, handler) {
 
 // Only text and numbers get through, so a request can never put a MongoDB operator object into a query
 function text(v) { return typeof v == 'string' || typeof v == 'number' ? String(v).trim() : ''; }
-function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+var MAX_AMOUNT = 10000000; // one crore: far above any real hostel amount, so a larger number is a typing mistake
+function num(v) {
+    var n = Number(v);
+    if(Math.abs(n) > MAX_AMOUNT) throw bad('That amount is too large');
+    return isFinite(n) ? n : 0;
+}
 function int(v) { return parseInt(v, 10); }
 function validMonth(m) { return typeof m == 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(m); }
 function validDate(d) {
@@ -154,7 +159,7 @@ app.post('/api/auth/login', route('public', async function(req, res, db) {
     if(!user || !checkPassword(String(req.body.password || ''), user.password_hash)) throw fail(401, 'Incorrect email or password');
     var token = crypto.randomBytes(24).toString('hex');
     await db.collection('sessions').insertOne({token: token, user_id: user.user_id, created_at: new Date(), expires_at: new Date(Date.now() + SESSION_HOURS * 3600000)});
-    res.setHeader('Set-Cookie', 'sid=' + token + '; Path=/; HttpOnly; SameSite=Lax');
+    res.setHeader('Set-Cookie', 'sid=' + token + '; Path=/; HttpOnly; SameSite=Lax' + (process.env.VERCEL ? '; Secure' : ''));
     res.json({user:publicUser(user)});
 }));
 app.post('/api/auth/logout', route('public', async function(req, res, db) {
@@ -335,7 +340,7 @@ app.get('/api/rates', route(['admin','warden'], async function(req, res, db) {
 app.put('/api/rates/:key', route(['admin'], async function(req, res, db) {
     var value = Number(req.body.rate_value);
     if(!isFinite(value) || value < 0) throw bad('Enter a rate of zero or more');
-    await db.collection('rates').updateOne({rate_key: req.params.key}, {$set: {rate_value: round2(value)}});
+    await db.collection('rates').updateOne({rate_key: req.params.key}, {$set: {rate_value: round2(num(value))}});
     res.json({message:'Rate saved'});
 }));
 
@@ -452,7 +457,7 @@ function correctedBill(old, sent) {
     var nw = {};
     EDITABLE.forEach(function(f) {
         nw[f] = round2(sent[f] === undefined || sent[f] === '' ? old[f] : Number(sent[f]));
-        if(!isFinite(nw[f]) || nw[f] < 0) throw bad('Enter zero or a positive number for ' + f.replace('_', ' '));
+        if(!(nw[f] >= 0 && nw[f] <= MAX_AMOUNT)) throw bad('Enter zero or a positive number for ' + f.replace('_', ' '));
     });
     nw.mess_days = Math.round(nw.mess_days);
     nw.mess_amount = round2(nw.mess_days * old.mess_rate);
