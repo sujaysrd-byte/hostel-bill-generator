@@ -1,7 +1,7 @@
 // Pending dues: list bills with a balance, filter to overdue, and confirm a payment for a bill.
 // Confirming calls the existing POST /api/payments route, which writes the receipt, adds to paid_amount
 // and sets the bill to Paid (or Partial). The dashboard reads the same tables, so it updates on its own.
-// Relies on app.js helpers (api, h, money, monthLabel, badge, setTitle, main, isRole, toast, today, fail, $)
+// Relies on app.js helpers (api, h, money, monthLabel, badge, setTitle, main, isRole, today, fail, $)
 // and dashboard.js helpers (icon, inr).
 
 var PAY_MODES = ['Cash', 'UPI', 'Card', 'Bank Transfer', 'Cheque'];
@@ -82,7 +82,6 @@ function openPayDialog(b, onPaid) {
                 paid = true;
                 form.replaceChildren();
                 form.insertAdjacentHTML('beforeend', paySuccessHtml(r, b));
-                toast(r.message);
             })
             .catch(function(err) {
                 msg.textContent = (err && err.message) || 'Could not record the payment. Try again.';

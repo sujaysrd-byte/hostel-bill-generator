@@ -480,7 +480,7 @@ app.put('/api/bills/:id', route(['admin','warden'], async function(req, res) {
         await db.collection('bill_changes').insertMany(changed.map(function(f, i) {
             return {change_id: firstId + i, bill_id: id, field_name: f, old_value: show(f, old[f]), new_value: show(f, nw[f]), changed_by: req.user.name, note: text(req.body.note), changed_at: new Date()};
         }), {session: session});
-        return {message:'Bill corrected and change logged', total_amount:nw.total_amount};
+        return {message:'Bill corrected. The change is saved in its history.', total_amount:nw.total_amount};
     });
     res.json(answer);
 }));

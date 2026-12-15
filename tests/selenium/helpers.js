@@ -81,23 +81,19 @@ async function logout(driver) {
   await driver.wait(until.urlContains('/login.html'), WAIT_MS);
 }
 
-// Waits until a toast (the app's pop-up message) matching the pattern appears, and returns its text.
-async function waitForToast(driver, pattern) {
+// Waits until the message pop-up shows text matching the pattern, presses OK and returns the text.
+async function waitForMessage(driver, pattern) {
   let found = '';
   await driver.wait(async () => {
-    const toasts = await driver.findElements(By.css('#toast div'));
-    for (const t of toasts) {
-      const text = await t.getText().catch(() => '');
-      if (pattern.test(text)) { found = text; return true; }
-    }
-    return false;
+    const boxes = await driver.findElements(By.css('#notice[open] #noticeText'));
+    found = boxes.length ? await boxes[0].getText().catch(() => '') : '';
+    return pattern.test(found);
   }, WAIT_MS, 'Expected a message matching ' + pattern);
+  if (DEMO) await sleep(DEMO_PAUSE_MS); // let the audience read it
+  // Good news also closes by itself, so the button may already be gone.
+  await driver.executeScript("var ok = document.querySelector('#notice[open] #noticeOk'); if (ok) ok.click();");
+  await driver.wait(async () => (await driver.findElements(By.css('#notice[open]'))).length === 0, WAIT_MS);
   return found;
-}
-
-// Pop-up messages disappear by themselves after a few seconds.
-async function waitForNoToasts(driver) {
-  await driver.wait(async () => (await driver.findElements(By.css('#toast div'))).length === 0, WAIT_MS);
 }
 
 async function screenshot(driver, name) {
@@ -107,4 +103,4 @@ async function screenshot(driver, name) {
   return file;
 }
 
-module.exports = { BASE_URL, DEMO, USERS, By, until, WAIT_MS, sleep, startBrowser, find, type, click, open, login, logout, waitForToast, waitForNoToasts, screenshot };
+module.exports = { BASE_URL, DEMO, USERS, By, until, WAIT_MS, sleep, startBrowser, find, type, click, open, login, logout, waitForMessage, screenshot };

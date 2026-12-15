@@ -13,6 +13,7 @@ Tested on 15 December 2026. Live site: https://hostel-bill-generator.vercel.app
 | Role permissions: admin, warden, student | Live site | All correct |
 | 55 checks on writes: bills, payments, over-payment, duplicates, two people saving at once, injection attempts | Separate test database on Atlas, since removed | 55 of 55 passed |
 | Selenium UI tests | Local app and live site | 14 of 14 passed on both |
+| Message pop-ups: centred, close by themselves, errors stay until OK, Esc key | Browser, desktop and phone size | All correct |
 | Independent code review | Server and database files | No serious faults in the MongoDB code; amount limit and HTTPS-only login cookie added |
 
 **Search difference:** search now ignores capital letters (`01FE` finds `01fe`) and treats `%` and `_` as ordinary characters.
@@ -37,6 +38,7 @@ For the real demonstration, use the live site. All demo accounts use the passwor
 4. Open one draft, correct a value and finalise it. The change log shows the old and new values.
 5. Log out, log in as `admin@hostel.test`, open **Pending dues** and record a small payment. A receipt number appears.
 6. Try to pay more than the balance. It is refused.
+   After each action, point out the pop-up in the centre of the screen: green tick for success, red mark for a problem.
 7. Log out, log in as `student1@hostel.test`. Only that student's own bills are shown.
 
 ## 3. Show that the data is in MongoDB (2 minutes)

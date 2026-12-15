@@ -2,7 +2,7 @@
 // Start the app first (npm start), then run: npm run test:ui  (or test:demo / test:report)
 const assert = require('assert');
 const {
-  USERS, By, until, WAIT_MS, startBrowser, find, type, click, open, login, logout, waitForToast, waitForNoToasts, screenshot
+  USERS, By, until, WAIT_MS, startBrowser, find, type, click, open, login, logout, waitForMessage, screenshot
 } = require('./helpers');
 
 describe('Hostel Bill Generator - Selenium UI tests', function () {
@@ -78,7 +78,7 @@ describe('Hostel Bill Generator - Selenium UI tests', function () {
     it('TC-07: shows a validation error when the name is empty', async function () {
       await type(driver, By.id('sUsn'), usn);
       await click(driver, By.id('sSave'));
-      assert.match(await waitForToast(driver, /required/), /Name and USN are required/);
+      assert.match(await waitForMessage(driver, /required/), /Name and USN are required/);
     });
 
     it('TC-08: adds a new student', async function () {
@@ -87,7 +87,7 @@ describe('Hostel Bill Generator - Selenium UI tests', function () {
       await type(driver, By.id('sPhone'), '9876543210');
       const oldPage = await find(driver, By.id('sSearch'));
       await click(driver, By.id('sSave'));
-      assert.match(await waitForToast(driver, /added/), /Student added/);
+      assert.match(await waitForMessage(driver, /added/), /Student added/);
       await driver.wait(until.stalenessOf(oldPage), WAIT_MS); // the list reloads with the new student
     });
 
@@ -100,14 +100,13 @@ describe('Hostel Bill Generator - Selenium UI tests', function () {
     });
 
     it('TC-10: deletes the student after accepting the confirm dialog', async function () {
-      await waitForNoToasts(driver); // earlier pop-up messages can cover the Delete button
       const oldPage = await find(driver, By.id('sSearch'));
       await click(driver, By.css('#sTable [data-del]'));
       await driver.wait(until.alertIsPresent(), WAIT_MS);
       const alert = await driver.switchTo().alert();
       assert.strictEqual(await alert.getText(), 'Delete this student?');
       await alert.accept();
-      await waitForToast(driver, /Student deleted/);
+      await waitForMessage(driver, /Student deleted/);
       await driver.wait(until.stalenessOf(oldPage), WAIT_MS);
       await type(driver, By.id('sSearch'), usn);
       const empty = await find(driver, By.css('#sTable .empty'));

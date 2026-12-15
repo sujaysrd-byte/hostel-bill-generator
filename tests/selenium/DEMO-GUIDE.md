@@ -49,8 +49,8 @@ Chrome opens and runs through the website by itself. Each field and button gets 
 | TC-03 | A wrong password is typed; the error message appears |
 | TC-04 | Admin logs in and the dashboard loads |
 | TC-05, TC-06 | The admin menu is checked; Students opens |
-| TC-07 | Save with an empty name; the validation error appears |
-| TC-08, TC-09 | A new student is added, then found with the search box |
+| TC-07 | Save with an empty name; the "Please check this" pop-up appears and Selenium presses OK |
+| TC-08, TC-09 | A new student is added (green "Done" pop-up), then found with the search box |
 | TC-10 | Delete is clicked; Selenium accepts the confirm dialog; the student is gone |
 | TC-11, TC-12 | Logout; opening the dashboard without logging in is refused |
 | TC-13, TC-14 | A student logs in, sees only 3 menu items, and cannot open the admin Users page |

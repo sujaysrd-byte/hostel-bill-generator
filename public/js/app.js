@@ -18,13 +18,6 @@ function today() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getM
 function monthNow(offset) { var d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + offset); return d.getFullYear() + '-' + pad(d.getMonth() + 1); }
 function monthLabel(m) { var n = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return n[Number(m.slice(5, 7)) - 1] + ' ' + m.slice(0, 4); }
 function isRole() { return Array.prototype.indexOf.call(arguments, ME.role_key) >= 0; }
-function toast(msg, isErr) {
-    var d = document.createElement('div');
-    d.textContent = msg;
-    if(isErr) d.className = 'err';
-    $('toast').appendChild(d);
-    setTimeout(function() { if(d.parentNode) d.parentNode.removeChild(d); }, 4500);
-}
 function fail(err) {
     if(err.status == 401) { window.location.href = '/login.html'; return; }
     toast(err.message, true);

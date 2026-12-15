@@ -59,6 +59,7 @@ Demo accounts (all use the password `Password@123`). These are sample accounts w
 - **Students, rooms and blocks**: room capacity checks, residents assigned to rooms, student self-registration.
 - **Mess attendance, room charges and fines**: recorded month by month.
 - **Dashboard**: billed vs collected, monthly chart, bill status breakdown and recent bills.
+- **Clear pop-up messages**: every action shows an animated message in the centre of the screen. Good news closes by itself; a problem stays until the user presses OK.
 - **Print-ready bills and receipts**: clean print styles, saved as PDF from the browser.
 
 ### Roles and permissions

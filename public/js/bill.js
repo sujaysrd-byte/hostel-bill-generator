@@ -10,13 +10,6 @@ function monthName(m) {
     var names = ['January','February','March','April','May','June','July','August','September','October','November','December'];
     return names[Number(m.slice(5, 7)) - 1] + ' ' + m.slice(0, 4);
 }
-function toast(msg, isErr) {
-    var box = document.getElementById('toast');
-    var d = document.createElement('div');
-    d.textContent = msg; if(isErr) d.className = 'err';
-    box.appendChild(d);
-    setTimeout(function() { box.removeChild(d); }, 4000);
-}
 document.getElementById('printBtn').onclick = function() { window.print(); };
 
 function showBill(data) {
@@ -72,11 +65,11 @@ function showCorrection(b) {
     document.getElementById('saveBill').onclick = function() {
         var body = {note: document.getElementById('f_note').value};
         fields.forEach(function(f) { body[f[0]] = document.getElementById('f_' + f[0]).value; });
-        api('PUT', '/api/bills/' + b.bill_id, body).then(function(d) { toast(d.message); setTimeout(function() { window.location.reload(); }, 700); }).catch(function(e) { toast(e.message, true); });
+        api('PUT', '/api/bills/' + b.bill_id, body).then(function(d) { toast(d.message, false, function() { window.location.reload(); }); }).catch(function(e) { toast(e.message, true); });
     };
     document.getElementById('finalBill').onclick = function() {
         if(!confirm('Finalise this bill? It can no longer be corrected.')) return;
-        api('PATCH', '/api/bills/' + b.bill_id + '/finalize').then(function(d) { toast(d.message); setTimeout(function() { window.location.reload(); }, 700); }).catch(function(e) { toast(e.message, true); });
+        api('PATCH', '/api/bills/' + b.bill_id + '/finalize').then(function(d) { toast(d.message, false, function() { window.location.reload(); }); }).catch(function(e) { toast(e.message, true); });
     };
 }
 

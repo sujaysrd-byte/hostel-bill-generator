@@ -158,10 +158,27 @@ tr.overdue td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
 .tabs button:hover,.seg button:hover{color:var(--text)}
 .tabs button.on,.seg button.on{background:#f4f4f5;color:#0b0b0b}
 
-/* ---------- Toasts ---------- */
-#toast{position:fixed;right:1.2rem;bottom:1.2rem;display:flex;flex-direction:column;gap:.6rem;z-index:60}
-#toast div{max-width:360px;padding:.8rem 1.1rem;border-radius:var(--r-sm);background:rgba(29,29,31,.92);border:1px solid var(--line-2);border-left:3px solid var(--ok);color:var(--text);font-size:.88rem;backdrop-filter:blur(10px);box-shadow:var(--lift);animation:up .3s var(--ease) both}
-#toast div.err{border-left-color:var(--bad)}
+/* ---------- Message pop-up (notify.js) ---------- */
+#notice{--tone:var(--ok);width:min(400px,calc(100vw - 2rem));margin:auto;padding:2.2rem 1.8rem 1.8rem;border:1px solid var(--line-2);border-radius:28px;background:var(--panel-2);color:var(--text);text-align:center;box-shadow:0 40px 90px -20px rgba(0,0,0,.8);overflow:hidden}
+#notice.err{--tone:var(--bad)}
+#notice[open]{animation:notice-in .45s cubic-bezier(.2,1.25,.4,1) both}
+#notice::backdrop{background:rgba(4,4,5,.66);backdrop-filter:blur(6px);animation:notice-fade .3s ease both}
+#notice.closing{animation:notice-out .22s ease both}
+#notice.closing::backdrop{animation:notice-fade .22s ease reverse both}
+#notice h2{margin:1.1rem 0 .4rem;font-size:1.45rem}
+#notice p{margin:0 0 1.5rem;color:var(--text-2);font-size:1.02rem;line-height:1.5;overflow-wrap:anywhere}
+#notice .btn{min-width:130px;justify-content:center}
+.notice-icon{display:block;width:76px;height:76px;margin:0 auto;fill:none;stroke:var(--tone);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.notice-icon circle{fill:color-mix(in srgb,var(--tone) 14%,transparent);stroke-width:3;stroke-dasharray:183;animation:notice-draw .5s .1s ease both}
+.notice-icon path{stroke-dasharray:60;animation:notice-draw .35s .45s ease both}
+#notice.ok .notice-bang,#notice.err .notice-tick{display:none}
+.notice-bar{position:absolute;left:0;bottom:0;width:100%;height:4px;background:var(--tone);transform-origin:left;animation:notice-time 3.5s linear both}
+#notice.err .notice-bar{display:none}
+@keyframes notice-in{from{opacity:0;transform:translateY(24px) scale(.88)}}
+@keyframes notice-out{to{opacity:0;transform:translateY(10px) scale(.95)}}
+@keyframes notice-fade{from{opacity:0}}
+@keyframes notice-draw{from{stroke-dashoffset:183}to{stroke-dashoffset:0}}
+@keyframes notice-time{to{transform:scaleX(0)}}
 
 /* =================== Dashboard bento =================== */
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
@@ -314,7 +331,7 @@ tr.overdue td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
 @media print{
   :root{--text:#111;--text-2:#222;--muted:#555;--line:#ccc;--line-2:#bbb;--panel:#fff;--panel-2:#f6f6f6;--raise:#eee}
   body{background:#fff!important;color:#111}
-  .actions,.noprint,.top,#toast{display:none!important}
+  .actions,.noprint,.top,#notice{display:none!important}
   .sheet{border:0;margin:0;max-width:none;padding:0;box-shadow:none;background:#fff;color:#111}
   .tablewrap{background:#fff}
   th{background:#f0f0f0;color:#333}
