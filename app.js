@@ -460,6 +460,7 @@ function correctedBill(old, sent) {
         if(!(nw[f] >= 0 && nw[f] <= MAX_AMOUNT)) throw bad('Enter zero or a positive number for ' + f.replace('_', ' '));
     });
     nw.mess_days = Math.round(nw.mess_days);
+    if(!billing.validMessDays(nw.mess_days, old.bill_month)) throw bad('Mess days cannot be more than ' + billing.daysInMonth(old.bill_month) + ' for this month');
     nw.mess_amount = round2(nw.mess_days * old.mess_rate);
     nw.total_amount = round2(old.room_rent + nw.mess_amount + nw.electricity_share + nw.water_share + nw.other_share + nw.maintenance + nw.fines);
     return nw;

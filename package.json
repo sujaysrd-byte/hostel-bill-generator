@@ -7,6 +7,7 @@
     "start": "node --env-file-if-exists=.env app.js",
     "setup": "node --env-file-if-exists=.env createcollections.js && node --env-file-if-exists=.env insertdata.js",
     "dev": "npm run setup && npm start",
+    "test": "mocha tests/unit/*.test.js",
     "test:ui": "mocha tests/selenium/*.test.js --timeout 90000",
     "test:demo": "mocha tests/selenium/*.test.js --timeout 90000",
     "test:report": "mocha tests/selenium/*.test.js --timeout 90000 --reporter mochawesome --reporter-options reportDir=tests/selenium/report,reportFilename=selenium-report,inline=true,charts=true,reportTitle=\"Hostel Bill Generator - Selenium tests\"",

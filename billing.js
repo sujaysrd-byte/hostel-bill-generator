@@ -9,6 +9,8 @@ function lastDayOfMonth(month) {
     var parts = month.split('-').map(Number);
     return new Date(Date.UTC(parts[0], parts[1], 0)); // day 0 of the next month
 }
+function daysInMonth(month) { return lastDayOfMonth(month).getUTCDate(); }
+function validMessDays(days, month) { return days >= 0 && days <= daysInMonth(month); }
 function isoDate(date) { return date.toISOString().slice(0, 10); }
 function dueDate(month, dueDays) {
     var d = lastDayOfMonth(month);
@@ -96,4 +98,4 @@ async function generateBills(db, month) {
     }
 }
 
-module.exports = {generateBills: generateBills, occupancy: occupancy};
+module.exports = {generateBills: generateBills, occupancy: occupancy, calculateBill: calculateBill, daysInMonth: daysInMonth, validMessDays: validMessDays};
